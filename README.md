@@ -1,6 +1,7 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
 [![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-io.github.tqpqpqp%2Fsumlator--mcp_v1.7.1-09090b?style=flat)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest)
+[![Glama MCP](https://img.shields.io/badge/Glama_MCP-Listed-09090b?style=flat)](https://glama.ai/mcp/servers/tqpqpqp/sumlator-mcp)
 [![PulseMCP](https://img.shields.io/badge/PulseMCP-Submitted-18181b?style=flat)](https://www.pulsemcp.com/submit/kQo9smMGmfoyh2Rh3Aus7JMC)
 [![GHCR Container](https://img.shields.io/badge/GHCR-ghcr.io%2Ftqpqpqp%2Fsumlator--mcp-27272a?style=flat)](https://github.com/tqpqpqp/sumlator-mcp/pkgs/container/sumlator-mcp)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
