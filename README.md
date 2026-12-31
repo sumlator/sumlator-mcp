@@ -1,35 +1,30 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
-[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-io.github.tqpqpqp%2Fsumlator--mcp_v2.0.0-09090b?style=flat)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest)
-[![npm version](https://img.shields.io/npm/v/sumlator-mcp?style=flat&color=09090b)](https://www.npmjs.com/package/sumlator-mcp)
-[![Glama MCP](https://img.shields.io/badge/Glama_MCP-Listed-09090b?style=flat)](https://glama.ai/mcp/servers/tqpqpqp/sumlator-mcp)
-[![PulseMCP](https://img.shields.io/badge/PulseMCP-Submitted-18181b?style=flat)](https://www.pulsemcp.com/submit/kQo9smMGmfoyh2Rh3Aus7JMC)
-[![GHCR Container](https://img.shields.io/badge/GHCR-ghcr.io%2Ftqpqpqp%2Fsumlator--mcp-27272a?style=flat)](https://github.com/tqpqpqp/sumlator-mcp/pkgs/container/sumlator-mcp)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
 
-> Live docs & interactive setup portal: https://tqpqpqp.github.io/sumlator-mcp/
-> Official MCP Registry ID: `io.github.tqpqpqp/sumlator-mcp` (`v2.0.0` — [live API entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest))
+> Live docs & setup portal: https://tqpqpqp.github.io/sumlator-mcp/
 
-Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code Copilot, or Gemini CLI** directly to [Sumlator](https://sumlator.com) — the **100% Free & Open Raw Web Stack Search, OSINT, Backlinks & Web CVE Intelligence Engine**.
+Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search, backlinks, infrastructure, and domain intelligence engine.
 
-- **Zero API Key Required** — all **20 read-only MCP tools** work immediately out of the box
-- **Raw HTML, Script & HTTP Header Search** across **7.2M+ passively crawled websites** (`html:"js.stripe.com"`, `header:"content-security-policy"`, `body:"cloud hosting"`, `path:/pricing`, `tech:cloudflare`, `spf:sendgrid`, `eol:php`) plus **126.1M-domain / 1.53B-edge** Common Crawl backlink graph
-- **19.5M+ Multi-Source Global Rankings** (CrUX 238 countries, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **6.0M+ live-resolved DNS/MX/SPF/DMARC/IPv6** signals
-- **9,200+ Technology Fingerprints** & **6,824 Web CVEs** (aggregate telemetry with OS-backport separation, zero per-CVE target lists)
-- **Zero Dependencies** — connect directly via Streamable HTTP (`https://sumlator.com/mcp`), Node 18+ STDIO bridge (`npx`), or Docker (`ghcr.io/tqpqpqp/sumlator-mcp:latest`)
+- **Zero API Key Required** — all **20 read-only tools** work immediately out of the box
+- **7.2M+ Deep-Crawled Websites** (ZSTD raw HTML, scripts, HTTP headers, paths) with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` operators
+- **19.5M+ Multi-Source Ranked Catalog** (Chrome UX Report, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **4.4M+ Subdomains**
+- **126.1M Domain Archive & Backlinks Graph** (inbound referring domains & outbound linked domains ordered by PageRank)
+- **9,200+ Technology Signatures** & **1,487 Tracked Web CVEs** (CISA KEV, FIRST EPSS, CVSS, aggregate exposure telemetry — anti-weaponization compliant)
+- **Zero Dependencies** — connect via Streamable HTTP (`https://sumlator.com/mcp`) or the Node.js 18+ STDIO bridge
 
 ---
 
 ## Quick Connect (10 Seconds)
 
-### Option A — Streamable HTTP (Claude Code, Cursor, Windsurf, VS Code)
+### Option A — Streamable HTTP (Claude Code, Cursor, Windsurf, Gemini)
 
 **Claude Code CLI:**
 ```bash
 claude mcp add --transport http sumlator https://sumlator.com/mcp
 ```
 
-**Cursor / Windsurf / VS Code (`mcp.json`):**
+**`mcp.json` (Cursor / Windsurf / VS Code):**
 ```json
 {
   "mcpServers": {
@@ -41,41 +36,16 @@ claude mcp add --transport http sumlator https://sumlator.com/mcp
 }
 ```
 
-### Option B — Claude Desktop (STDIO Bridge, Node.js 18+)
+### Option B — STDIO Bridge (Claude Desktop / Any STDIO Host)
 
-Add to `claude_desktop_config.json` (zero external npm dependencies):
+Requires **Node.js 18+** (zero npm runtime dependencies):
 
 ```json
 {
   "mcpServers": {
     "sumlator": {
       "command": "npx",
-      "args": ["-y", "sumlator-mcp"]
-    }
-  }
-}
-```
-
-### Option C — Docker / GHCR (`ghcr.io/tqpqpqp/sumlator-mcp`)
-
-```json
-{
-  "mcpServers": {
-    "sumlator": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/tqpqpqp/sumlator-mcp:latest"]
-    }
-  }
-}
-```
-
-### Option D — Gemini CLI (`~/.gemini/settings.json`)
-
-```json
-{
-  "mcpServers": {
-    "sumlator": {
-      "httpUrl": "https://sumlator.com/mcp"
+      "args": ["-y", "github:tqpqpqp/sumlator-mcp"]
     }
   }
 }
@@ -85,43 +55,34 @@ Add to `claude_desktop_config.json` (zero external npm dependencies):
 
 ## 20 Available Read-Only Tools
 
-| Tool | Category | Description | Example Arguments |
-|---|---|---|---|
-| `explore_domains` | Raw Search | Raw web stack search (`html:`, `header:`, `body:`, `title:`, `tech:`, `path:`, `schema:`, `server:`, `sec:`, `ca:`, `has:hsts`, `has:csp`, `spf:`, `country:`, `tld:`, `rank:<=50000`) | `{"q": "html:"js.stripe.com" tech:next-js", "limit": 10}` |
-| `domain_profile` | Domain Intel | Multi-source global ranking (19.5M+ domains), DNS/Email/CDN/Hosting, SSL, Security Grade, passive CVE advisories, and `/llms.txt` status | `{"domain": "cloudflare.com"}` |
-| `search_domains` | Domain Intel | Fast prefix lookup across 19.5M+ ranked global domains | `{"query": "cloudflare", "limit": 10}` |
-| `bulk_rank_lookup` | Domain Intel | Batch lookup of global ranks, CrUX buckets, Open PageRank, DNS/Email, and Security Grade for up to 50 domains | `{"domains": ["vercel.com", "netlify.com", "cloudflare.com"]}` |
-| `backlinks_lookup` | Graph & Links | Common Crawl 126.1M-domain / 1.53B-edge inbound referring or outbound linked domains sorted by PageRank (`< 3ms` CSR) | `{"domain": "stripe.com", "direction": "inbound", "limit": 15}` |
-| `reverse_stack_lookup` | OSINT & Recon | Reverse-lookup sites sharing `<script src>`, HTTP header, `/path`, technology, or raw snippet across 7.2M+ crawled sites | `{"q": "js.stripe.com", "limit": 15}` |
-| `reverse_ip_lookup` | OSINT & Recon | Reverse IP and `/24` subnet neighbor lookup across 6.0M+ DNS records and ASN ownership (SSRF-protected) | `{"q": "1.1.1.1", "subnet": true}` |
-| `trace_infra_footprint` | OSINT & Recon | Multi-hop infrastructure pivot (Domain <-> Subdomain <-> IP <-> `/24` Subnet <-> Custom NS) with CDN Super-Node Guard | `{"q": "example.com", "depth": 2}` |
-| `lookup_brand_network` | OSINT & Recon | Reverse brand ownership via shared AdSense (`ca-pub-*`), GTM/GA4/Meta Pixel IDs, `ads.txt` sellers, `sameAs`, and `favicon_mmh3` | `{"domain": "nytimes.com"}` |
-| `lookup_ip_infra` | OSINT & Recon | Sub-millisecond IPv4/IPv6 intelligence: ASN, Cloud/CDN service & region, DB-IP city/country, RPKI ROA, PeeringDB | `{"ip": "1.1.1.1"}` |
-| `list_web_cves` | CVE & AppSec | List web-relevant CVEs with aggregate exposure counts across 7.2M+ sites (CISA KEV, EPSS, CVSS, OS-backport separation) | `{"kev_only": true, "limit": 10}` |
-| `lookup_cve` | CVE & AppSec | Detailed CVE telemetry (version rules, affected counts, version/country/ASN distributions, patch velocity — zero target lists) | `{"cve_id": "CVE-2020-11023"}` |
-| `domain_audit` | CVE & AppSec | 5-pillar Technical, AI-SEO (GEO) & Competitor Gap audit (On-Page, JSON-LD, CrUX/TTFB, `/llms.txt`, Security/SPF/DMARC) | `{"domain": "stripe.com"}` |
-| `email_exposure` | CVE & AppSec | Live check for harvesting-exposed email addresses on homepage and contact/about pages (returned masked) | `{"domain": "example.com"}` |
-| `get_tech_migrations` | Market Intel | Net gainers, net losers, and From -> To technology switching flows measured across repeat crawls | `{"category": "cms"}` |
-| `get_tech_alternatives` | Market Intel | Competing technologies with distinct-site counts, market share, and platform splits by country and rank tier | `{"tech": "shopify"}` |
-| `get_infra_ecosystems` | Market Intel | Market share and security posture (SPF, DMARC, DNSSEC, HSTS, CSP) across Email providers, DNS hosts, and TLS CAs | `{"kind": "dns"}` |
-| `radar_feed` | Market Intel | Recent infrastructure changes, gaining/losing providers, new CISA KEV exposure counts, and expiring Top-100K TLS certs | `{}` |
-| `list_cohorts` | Market Intel | List 125+ curated website cohorts (`/lists/*`) or fetch top ranked domains matching any cohort slug | `{"slug": "cookie-consent-cmp-websites"}` |
-| `security_compliance_summary` | Market Intel | Aggregate global adoption statistics for SPF, DMARC, DNSSEC, IPv6, Security Grades (`A+..F`), and `/llms.txt` | `{}` |
-
----
-
-## Discovery & Machine Metadata
-
-- **Official MCP Registry (`v0.1`):** https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest
-- **MCP Server Card (`/.well-known`):** https://sumlator.com/.well-known/mcp/server-card.json
-- **ARD 1.0 AI Catalog:** https://sumlator.com/.well-known/ai-catalog.json
-- **RFC 9727 API Catalog:** https://sumlator.com/.well-known/api-catalog
-- **OpenAPI 3.1 Spec:** https://sumlator.com/api/v1/openapi.json
-- **6-Client Setup Gist:** https://gist.github.com/tqpqpqp/4b8884ecb35ace6c0479d9505ac42635
+| Tool | Description | Example Arguments |
+|---|---|---|
+| `domain_profile` | Multi-source global ranking (CrUX, Tranco, Majestic, Umbrella, Open PageRank), infrastructure, DNS/Email, SSL, and security grade for a domain | `{"domain": "cloudflare.com"}` |
+| `explore_domains` | Raw web stack search across 7.2M+ crawled sites and 9,200+ technologies (`html:`, `header:`, `body:`, `title:`, `tech:`, `server:`, `schema:`, `path:`, `tracker:`, `changed:`, `sec:`, `country:`, `tld:`, `rank:<=50000`) | `{"q": "html:\"js.stripe.com/v3\" tech:next-js", "limit": 10}` |
+| `search_domains` | Fast prefix lookup across 19.5M+ ranked global domains in the Sumlator catalog | `{"query": "cloudflare", "limit": 10}` |
+| `bulk_rank_lookup` | Look up global ranks, CrUX buckets, Open PageRank, and countries for up to 50 domains in one call | `{"domains": ["vercel.com", "netlify.com", "cloudflare.com"]}` |
+| `list_cohorts` | List curated website intelligence cohorts (`/lists/*`) or fetch the top 20 ranked domains matching a cohort slug | `{"slug": "cookie-consent-cmp-websites"}` |
+| `security_compliance_summary` | Aggregate global adoption statistics for SPF, DMARC, DNSSEC, IPv6, Security Grades (`A+..F`), and `/llms.txt` | `{}` |
+| `reverse_stack_lookup` | Reverse-lookup sites sharing `<script src>`, HTTP header, `/path`, tech, or HTML snippet from a domain, query, or up to 5 combined signals | `{"domain": "stripe.com"}` |
+| `domain_audit` | 5-pillar Technical, GEO & Competitor Gap audit (On-Page, JSON-LD, CrUX/TTFB, `/llms.txt`, Security/SPF/DMARC, peer benchmarks, prioritized fixes) | `{"domain": "stripe.com"}` |
+| `reverse_ip_lookup` | Reverse IP & `/24` subnet neighbors lookup across indexed DNS records and ASN ownership with 4-tier hosting density (SSRF-protected) | `{"q": "103.48.77.199", "subnet": true}` |
+| `trace_infra_footprint` | Map the infrastructure graph behind a domain or public IP (subdomains, IPs, co-hosted domains, `/24` subnet, custom NS siblings, Super-Node Guard) | `{"q": "vietnamnet.vn", "depth": 2}` |
+| `lookup_brand_network` | Reverse brand ownership via shared public identifiers (AdSense `pub-`, GTM, GA, Meta Pixel, `ads.txt`, `sameAs`, favicon MurmurHash3) | `{"q": "stripe.com", "limit": 25}` |
+| `backlinks_lookup` | Look up Common Crawl 126.1M inbound referring domains or outbound linked domains ordered by PageRank with TLD/substring filters | `{"domain": "stripe.com", "direction": "inbound", "limit": 25}` |
+| `list_web_cves` | List 1,487 tracked web CVEs with CISA KEV, EPSS, CVSS, confidence tier, and aggregate affected site counts (anti-weaponization: counts only) | `{"tech": "wordpress", "kev_only": true, "limit": 20}` |
+| `lookup_cve` | Look up a single CVE identifier with version rules, aggregate web exposure breakdowns (version/country/ASN), and daily patch velocity | `{"cve_id": "CVE-2024-3094"}` |
+| `lookup_ip_infra` | Sub-millisecond offline IP infrastructure intelligence: ip2asn, Cloud/CDN region, DB-IP geo, RPKI ROA, PeeringDB ASN, Spamhaus/Tor/Feodo signals | `{"ip": "1.1.1.1"}` |
+| `radar_feed` | Recent infrastructure changes on ranked sites, provider gainers/losers, newly added CISA KEV CVEs, and expiring TLS certs in the top 100K | `{"window": "7d", "limit": 25}` |
+| `get_tech_migrations` | Technology switches across CMS, ecommerce, CDN, web server, analytics, JS framework, hosting, DNS, and email: net gainers, losers, and From -> To flows | `{"category": "cdn", "window": "90d"}` |
+| `get_infra_ecosystems` | Market share of email providers, DNS hosts, and TLS certificate authorities by rank tier, security adoption, and common pairings | `{"kind": "email", "limit": 25}` |
+| `email_exposure` | Live check for exposed email addresses in raw HTML (`mailto:`, text, JSON-LD, comments, scripts); returns masked addresses only | `{"domain": "example.com"}` |
+| `get_tech_alternatives` | Competitor alternatives used instead of a given product, with distinct-site counts, share, and platform split by country/rank tier | `{"tech": "yoast-seo", "country": "US"}` |
 
 ---
 
 ## Embeddable GitHub README Card (Auto Dark/Light)
+
+Display your domain's live global rank, tech stack, and security grade in any GitHub README with zero JavaScript:
 
 ```html
 <a href="https://sumlator.com/site/example.com">
@@ -134,14 +95,18 @@ Add to `claude_desktop_config.json` (zero external npm dependencies):
 
 Customize cards at https://sumlator.com/badge
 
-## Companion Open-Source Tools & Portals
+## Links
 
-- **Interactive MCP Portal:** https://tqpqpqp.github.io/sumlator-mcp/
-- **Open Datasets Portal (18 CC BY 4.0 Parquet Sets):** https://tqpqpqp.github.io/sumlator-open-datasets/
-- **Companion CLI (`sumlator-cli`):** https://tqpqpqp.github.io/sumlator-cli/ ([GitHub](https://github.com/tqpqpqp/sumlator-cli))
-- **GitHub Action Security Audit (`@v1`):** https://tqpqpqp.github.io/sumlator-security-audit/ ([GitHub](https://github.com/tqpqpqp/sumlator-security-audit))
-- **Google Sheets Formulas (`sumlator-sheets`):** https://tqpqpqp.github.io/sumlator-sheets/ ([GitHub](https://github.com/tqpqpqp/sumlator-sheets))
-- **Live Web Search Engine:** https://sumlator.com/explorer
+- **Live Web Search Engine (7.2M+ Crawled + 126.1M Archive):** https://sumlator.com/explorer
+- **Reverse Script, Header & Stack Lookup:** https://sumlator.com/tools/reverse-stack
+- **Reverse Brand Ownership & Tracker Graph:** https://sumlator.com/tools/reverse-ownership
+- **Web CVE Exposure Catalog (1,487 CVEs):** https://sumlator.com/cve
+- **Technology Migrations:** https://sumlator.com/migrations
+- **Live Infrastructure Radar:** https://sumlator.com/radar
+- **Open Datasets (Parquet / CSV):** https://sumlator.com/datasets
+- **Companion CLI (`sumlator` v2.0):** https://github.com/tqpqpqp/sumlator-cli
+- **GitHub Action Security Audit (SARIF 2.1.0 + CVE Gate):** https://github.com/tqpqpqp/sumlator-security-audit
+- **Google Sheets Formulas (`=SUMLATOR_BULK`):** https://github.com/tqpqpqp/sumlator-sheets
 - **API & MCP Documentation:** https://sumlator.com/developers
 
 ## License

@@ -4,31 +4,12 @@
   "title": "Sumlator Web Stack & OSINT MCP",
   "description": "20 zero-auth MCP tools: 7.2M+ web stack search, 126M backlinks, 19.5M ranks & 1,487 web CVEs.",
   "version": "2.0.0",
-  "websiteUrl": "https://sumlator.com/developers",
+  "websiteUrl": "https://tqpqpqp.github.io/sumlator-mcp/",
   "repository": {
     "url": "https://github.com/tqpqpqp/sumlator-mcp",
     "source": "github",
     "id": "1513700922"
   },
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "sumlator-mcp",
-      "version": "2.0.0",
-      "runtimeHint": "npx",
-      "transport": {
-        "type": "stdio"
-      }
-    },
-    {
-      "registryType": "oci",
-      "identifier": "ghcr.io/tqpqpqp/sumlator-mcp:2.0.0",
-      "runtimeHint": "docker",
-      "transport": {
-        "type": "stdio"
-      }
-    }
-  ],
   "remotes": [
     {
       "type": "streamable-http",
