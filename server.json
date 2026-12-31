@@ -1,16 +1,18 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.tqpqpqp/sumlator-mcp",
-  "description": "9 zero-auth MCP tools for raw web stack search (html:, header:, body:, tech:, path:, kw:, spf:, issuer:, eol:), 17.6M rankings, 126.1M archive, reverse IP/stack lookup & live SEO/security audits.",
-  "status": "active",
+  "title": "Sumlator Web Stack & OSINT MCP",
+  "description": "20 zero-auth MCP tools for 6.6M+ raw web stack search, 126M backlinks, IP/ASN & web CVE telemetry.",
+  "version": "1.6.0",
+  "websiteUrl": "https://tqpqpqp.github.io/sumlator-mcp/",
   "repository": {
     "url": "https://github.com/tqpqpqp/sumlator-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1513700922"
   },
-  "version": "1.5.0",
   "remotes": [
     {
-      "transport_type": "streamable-http",
+      "type": "streamable-http",
       "url": "https://sumlator.com/mcp"
     }
   ]

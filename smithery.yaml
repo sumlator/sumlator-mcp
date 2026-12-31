@@ -1,3 +1,10 @@
+# Smithery configuration for Sumlator Official MCP Server
+# Hosted Streamable HTTP endpoint: https://sumlator.com/mcp (zero auth)
+# Local / container STDIO bridge forwards JSON-RPC to https://sumlator.com/mcp
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
+
 startCommand:
   type: stdio
   configSchema:
@@ -5,7 +12,9 @@ startCommand:
     properties:
       apiKey:
         type: string
-        description: Optional free Sumlator X-API-Key for sensitive SSL/WAF/version operators
+        title: Optional Sumlator API Key
+        description: Optional free X-API-Key header for elevated limits (leave empty for zero-auth read-only access)
+  exampleConfig: {}
   commandFunction: |-
     (config) => ({
       command: 'node',
