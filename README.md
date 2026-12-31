@@ -1,12 +1,12 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
-[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-io.github.tqpqpqp%2Fsumlator--mcp_v1.7.0-09090b?style=flat)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest)
+[![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-io.github.tqpqpqp%2Fsumlator--mcp_v1.7.1-09090b?style=flat)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest)
 [![PulseMCP](https://img.shields.io/badge/PulseMCP-Submitted-18181b?style=flat)](https://www.pulsemcp.com/submit/kQo9smMGmfoyh2Rh3Aus7JMC)
 [![GHCR Container](https://img.shields.io/badge/GHCR-ghcr.io%2Ftqpqpqp%2Fsumlator--mcp-27272a?style=flat)](https://github.com/tqpqpqp/sumlator-mcp/pkgs/container/sumlator-mcp)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
 
 > Live docs & interactive setup portal: https://tqpqpqp.github.io/sumlator-mcp/
-> Official MCP Registry ID: `io.github.tqpqpqp/sumlator-mcp` (`v1.7.0` — [live API entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest))
+> Official MCP Registry ID: `io.github.tqpqpqp/sumlator-mcp` (`v1.7.1` — [live API entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.tqpqpqp%2Fsumlator-mcp/versions/latest))
 
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code Copilot, or Gemini CLI** directly to [Sumlator](https://sumlator.com) — the **100% Free & Open Raw Web Stack Search, OSINT, Backlinks & Web CVE Intelligence Engine**.
 
