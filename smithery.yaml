@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        description: Optional free Sumlator X-API-Key for sensitive SSL/WAF/version operators
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/sumlator-mcp.mjs'],
+      env: config && config.apiKey ? { SUMLATOR_API_KEY: config.apiKey } : {}
+    })

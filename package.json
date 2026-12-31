@@ -1,0 +1,40 @@
+{
+  "name": "sumlator-mcp",
+  "version": "1.6.0",
+  "description": "Official Model Context Protocol (MCP) Server for Sumlator — 20 zero-auth read-only tools for raw HTML/Header search (6.5M+ crawled sites, 126.1M backlink graph), 19.3M+ rankings, CVE exposure, IP/ASN infra, brand ownership & live security audits.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "sumlator-mcp": "./bin/sumlator-mcp.mjs"
+  },
+  "files": [
+    "bin/sumlator-mcp.mjs",
+    "server.json",
+    "smithery.yaml",
+    "glama.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "sumlator",
+    "domain-intelligence",
+    "censys",
+    "tech-stack",
+    "seo",
+    "security-headers",
+    "llms-txt"
+  ],
+  "homepage": "https://sumlator.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tqpqpqp/sumlator-mcp.git"
+  },
+  "scripts": {
+    "check": "node --check ./bin/sumlator-mcp.mjs"
+  }
+}

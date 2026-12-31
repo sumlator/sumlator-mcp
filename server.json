@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.tqpqpqp/sumlator-mcp",
+  "description": "20 zero-auth read-only MCP tools for raw web stack search (6.5M+ sites, 9,200+ tech signatures), 19.3M+ multi-source rankings, 126.1M Common Crawl backlinks, passive web CVE exposure, IP/ASN/RPKI infra, brand ownership graphs & live audits.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/tqpqpqp/sumlator-mcp",
+    "source": "github"
+  },
+  "version": "1.6.0",
+  "remotes": [
+    {
+      "transport_type": "streamable-http",
+      "url": "https://sumlator.com/mcp"
+    }
+  ]
+}
