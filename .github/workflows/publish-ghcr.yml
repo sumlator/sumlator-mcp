@@ -1,0 +1,44 @@
+name: Publish Container to GHCR
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  publish-ghcr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read package version
+        id: meta
+        run: |
+          set -euo pipefail
+          ver="$(jq -r '.version' package.json)"
+          echo "version=${ver}" >> "$GITHUB_OUTPUT"
+          echo "Building ghcr.io/tqpqpqp/sumlator-mcp:${ver} and :latest"
+
+      - name: Log in to GitHub Container Registry
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Build and smoke-test Docker image
+        run: |
+          set -euo pipefail
+          IMAGE="ghcr.io/tqpqpqp/sumlator-mcp"
+          VER="${{ steps.meta.outputs.version }}"
+          docker build             --label "org.opencontainers.image.source=https://github.com/tqpqpqp/sumlator-mcp"             --label "org.opencontainers.image.url=https://sumlator.com/developers"             --label "org.opencontainers.image.description=Official zero-auth MCP server for Sumlator (20 read-only web stack, OSINT & CVE tools)"             --label "org.opencontainers.image.licenses=MIT"             --label "org.opencontainers.image.version=${VER}"             -t "${IMAGE}:${VER}"             -t "${IMAGE}:latest"             .
+          docker run --rm "${IMAGE}:latest" --help
+
+      - name: Push tags to GHCR
+        run: |
+          set -euo pipefail
+          IMAGE="ghcr.io/tqpqpqp/sumlator-mcp"
+          VER="${{ steps.meta.outputs.version }}"
+          docker push "${IMAGE}:${VER}"
+          docker push "${IMAGE}:latest"
