@@ -1,5 +1,7 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
+
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code Copilot, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search engine and domain intelligence platform.
 
 - **Zero API Key Required** — 20 read-only tools work immediately out of the box
