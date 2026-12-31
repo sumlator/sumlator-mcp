@@ -29,15 +29,15 @@ jobs:
       - name: Build and smoke-test Docker image
         run: |
           set -euo pipefail
-          IMAGE="ghcr.io/tqpqpqp/sumlator-mcp"
+          IMAGE="ghcr.io/sumlator/sumlator-mcp"
           VER="${{ steps.meta.outputs.version }}"
-          docker build --label "io.modelcontextprotocol.server.name=io.github.tqpqpqp/sumlator-mcp" --label "org.opencontainers.image.source=https://github.com/tqpqpqp/sumlator-mcp" --label "org.opencontainers.image.url=https://sumlator.com/developers" --label "org.opencontainers.image.description=Official zero-auth MCP server for Sumlator (20 read-only web stack, OSINT & CVE tools)" --label "org.opencontainers.image.licenses=MIT" --label "org.opencontainers.image.version=${VER}" -t "${IMAGE}:${VER}" -t "${IMAGE}:latest" .
+          docker build --label "io.modelcontextprotocol.server.name=io.github.sumlator/sumlator-mcp" --label "org.opencontainers.image.source=https://github.com/sumlator/sumlator-mcp" --label "org.opencontainers.image.url=https://sumlator.com/developers" --label "org.opencontainers.image.description=Official zero-auth MCP server for Sumlator (20 read-only web stack, OSINT & CVE tools)" --label "org.opencontainers.image.licenses=MIT" --label "org.opencontainers.image.version=${VER}" -t "${IMAGE}:${VER}" -t "${IMAGE}:latest" .
           docker run --rm "${IMAGE}:latest" --help
 
       - name: Push tags to GHCR
         run: |
           set -euo pipefail
-          IMAGE="ghcr.io/tqpqpqp/sumlator-mcp"
+          IMAGE="ghcr.io/sumlator/sumlator-mcp"
           VER="${{ steps.meta.outputs.version }}"
           for tag in "${VER}" "latest"; do
             docker push "${IMAGE}:${tag}" || (sleep 5 && docker push "${IMAGE}:${tag}")

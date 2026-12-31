@@ -5,9 +5,9 @@
 ## Quick Connect
 - Remote Streamable HTTP: https://sumlator.com/mcp
 - npm STDIO Bridge: `npx -y sumlator-mcp` (https://www.npmjs.com/package/sumlator-mcp)
-- GHCR Container: `docker run -i --rm ghcr.io/tqpqpqp/sumlator-mcp:2.0.0`
-- Glama Directory: https://glama.ai/mcp/servers/tqpqpqp/sumlator-mcp
-- GitHub Repository: https://github.com/tqpqpqp/sumlator-mcp
+- GHCR Container: `docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.0.0`
+- Glama Directory: https://glama.ai/mcp/servers/sumlator/sumlator-mcp
+- GitHub Repository: https://github.com/sumlator/sumlator-mcp
 
 ## Canonical Platform & Discovery
 - Primary Machine Guide: https://sumlator.com/llms.txt
@@ -21,9 +21,9 @@
 - Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
 ## All 6 Sumlator GitHub Pages Portals
-- https://tqpqpqp.github.io/sumlator-mcp/
-- https://tqpqpqp.github.io/sumlator-cli/
-- https://tqpqpqp.github.io/sumlator-security-audit/
-- https://tqpqpqp.github.io/sumlator-sheets/
-- https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
-- https://tqpqpqp.github.io/sumlator-open-datasets/
+- https://sumlator.github.io/sumlator-mcp/
+- https://sumlator.github.io/sumlator-cli/
+- https://sumlator.github.io/sumlator-security-audit/
+- https://sumlator.github.io/sumlator-sheets/
+- https://sumlator.github.io/sumlator-duckdb-cookbook/
+- https://sumlator.github.io/sumlator-open-datasets/
