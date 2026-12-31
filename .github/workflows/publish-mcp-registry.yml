@@ -19,7 +19,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if current server.json version is already published
+        id: check
+        run: |
+          set -euo pipefail
+          name="$(jq -r '.name' server.json)"
+          ver="$(jq -r '.version' server.json)"
+          enc_name="$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$name")"
+          code="$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0.1/servers/${enc_name}/versions/${ver}")"
+          echo "Registry check for ${name}@${ver}: HTTP ${code}"
+          if [ "$code" = "200" ]; then
+            echo "already_published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already_published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Download mcp-publisher CLI
+        if: steps.check.outputs.already_published != 'true'
         run: |
           set -euo pipefail
           archive="mcp-publisher_linux_amd64.tar.gz"
@@ -30,10 +46,13 @@ jobs:
           ./mcp-publisher --version || true
 
       - name: Validate server.json
+        if: steps.check.outputs.already_published != 'true'
         run: ./mcp-publisher validate server.json
 
       - name: Authenticate via GitHub OIDC
+        if: steps.check.outputs.already_published != 'true'
         run: ./mcp-publisher login github-oidc
 
       - name: Publish to registry.modelcontextprotocol.io
+        if: steps.check.outputs.already_published != 'true'
         run: ./mcp-publisher publish
