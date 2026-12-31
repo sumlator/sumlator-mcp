@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use Sumlator MCP Server in research, security audits, or tooling, please cite it as below."
+title: "Sumlator MCP Server"
+abstract: "Official zero-auth read-only Model Context Protocol (MCP) server exposing 20 passive web intelligence tools across 6.6M+ crawled sites, 19.39M+ domain rankings, 126.1M-domain Common Crawl backlink graph, reverse IP/ASN/RPKI intel, and aggregate web CVE telemetry."
+authors:
+  - name: "Sumlator"
+    website: "https://sumlator.com"
+version: "1.6.0"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/tqpqpqp/sumlator-mcp"
+url: "https://tqpqpqp.github.io/sumlator-mcp/"
+keywords:
+  - mcp
+  - model-context-protocol
+  - web-intelligence
+  - osint
+  - cybersecurity
+  - domain-intelligence
+  - tech-stack
+  - cve-telemetry
