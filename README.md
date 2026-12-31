@@ -2,7 +2,7 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
 
-> Live docs & setup portal: https://tqpqpqp.github.io/sumlator-mcp/
+> Live docs & setup portal: https://sumlator.github.io/sumlator-mcp/
 
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search, backlinks, infrastructure, and domain intelligence engine.
 
@@ -45,7 +45,7 @@ Requires **Node.js 18+** (zero npm runtime dependencies):
   "mcpServers": {
     "sumlator": {
       "command": "npx",
-      "args": ["-y", "github:tqpqpqp/sumlator-mcp"]
+      "args": ["-y", "github:sumlator/sumlator-mcp"]
     }
   }
 }
@@ -104,9 +104,9 @@ Customize cards at https://sumlator.com/badge
 - **Technology Migrations:** https://sumlator.com/migrations
 - **Live Infrastructure Radar:** https://sumlator.com/radar
 - **Open Datasets (Parquet / CSV):** https://sumlator.com/datasets
-- **Companion CLI (`sumlator` v2.0):** https://github.com/tqpqpqp/sumlator-cli
-- **GitHub Action Security Audit (SARIF 2.1.0 + CVE Gate):** https://github.com/tqpqpqp/sumlator-security-audit
-- **Google Sheets Formulas (`=SUMLATOR_BULK`):** https://github.com/tqpqpqp/sumlator-sheets
+- **Companion CLI (`sumlator` v2.0):** https://github.com/sumlator/sumlator-cli
+- **GitHub Action Security Audit (SARIF 2.1.0 + CVE Gate):** https://github.com/sumlator/sumlator-security-audit
+- **Google Sheets Formulas (`=SUMLATOR_BULK`):** https://github.com/sumlator/sumlator-sheets
 - **API & MCP Documentation:** https://sumlator.com/developers
 
 ## License

@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.tqpqpqp/sumlator-mcp",
+  "name": "io.github.sumlator/sumlator-mcp",
   "title": "Sumlator Web Stack & OSINT MCP",
   "description": "20 zero-auth MCP tools: 7.2M+ web stack search, 126M backlinks, 19.5M ranks & 1,487 web CVEs.",
   "version": "2.0.0",
-  "websiteUrl": "https://tqpqpqp.github.io/sumlator-mcp/",
+  "websiteUrl": "https://sumlator.github.io/sumlator-mcp/",
   "repository": {
-    "url": "https://github.com/tqpqpqp/sumlator-mcp",
+    "url": "https://github.com/sumlator/sumlator-mcp",
     "source": "github",
     "id": "1513700922"
   },
