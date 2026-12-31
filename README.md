@@ -2,9 +2,7 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
 
-**Live Interactive Docs & 1-Click Client Configs:** https://tqpqpqp.github.io/sumlator-mcp/
-
-**6-Client Copy-Paste Setup Pack (Claude Code CLI, Claude Desktop, Cursor, Windsurf, VS Code Copilot, Gemini CLI):** [`sumlator-mcp-client-configs.md` (Gist)](https://gist.github.com/tqpqpqp/4b8884ecb35ace6c0479d9505ac42635) · Quick remote connect: `claude mcp add --transport http sumlator https://sumlator.com/mcp` (`https://sumlator.com/mcp`)
+> Live docs & setup portal: https://tqpqpqp.github.io/sumlator-mcp/
 
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code Copilot, or Gemini** directly to [Sumlator](https://sumlator.com) — the **100% Free & Open Raw Web Stack Search & Domain Intelligence Engine**.
 
