@@ -4,6 +4,8 @@
 
 **Live Interactive Docs & 1-Click Client Configs:** https://tqpqpqp.github.io/sumlator-mcp/
 
+**6-Client Copy-Paste Setup Pack (Claude Code CLI, Claude Desktop, Cursor, Windsurf, VS Code Copilot, Gemini CLI):** [`sumlator-mcp-client-configs.md` (Gist)](https://gist.github.com/tqpqpqp/4b8884ecb35ace6c0479d9505ac42635) · Quick remote connect: `claude mcp add --transport http sumlator https://sumlator.com/mcp` (`https://sumlator.com/mcp`)
+
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code Copilot, or Gemini** directly to [Sumlator](https://sumlator.com) — the **100% Free & Open Raw Web Stack Search & Domain Intelligence Engine**.
 
 - **Zero API Key Required** (9 read-only tools work immediately out of the box)
