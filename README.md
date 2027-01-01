@@ -1,8 +1,12 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d) [![sumlator/sumlator-mcp MCP server](https://glama.ai/mcp/servers/sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sumlator/sumlator-mcp)
 
 > Live docs & setup portal: https://sumlator.github.io/sumlator-mcp/
+
+> **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed stdio bridge + free public Streamable HTTP endpoint (`https://sumlator.com/mcp`) backed by [sumlator.com](https://sumlator.com).
+
+![Sumlator MCP and Developer Portal](docs/screenshot-mcp.png)
 
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search, backlinks, infrastructure, and domain intelligence engine.
 
