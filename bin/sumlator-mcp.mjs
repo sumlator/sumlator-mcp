@@ -9,7 +9,7 @@
 import readline from 'node:readline';
 import process from 'node:process';
 
-export const VERSION = '2.0.0';
+export const VERSION = '2.0.1';
 export const TOOL_COUNT = 20;
 
 const ENDPOINT = (process.env.SUMLATOR_MCP_URL || 'https://sumlator.com/mcp').trim();

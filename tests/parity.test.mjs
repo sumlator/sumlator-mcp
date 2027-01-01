@@ -32,15 +32,15 @@ function extractMcpToolsFromSource(tsSource) {
   return names;
 }
 
-test('packages/mcp-server metadata files are valid v2.0.0 and aligned', () => {
+test('packages/mcp-server metadata files are valid v2.0.1 and aligned', () => {
   const pkg = JSON.parse(readFileSync(path.join(PKG_DIR, 'package.json'), 'utf8'));
   const serverJson = JSON.parse(readFileSync(path.join(PKG_DIR, 'server.json'), 'utf8'));
   const glamaJson = JSON.parse(readFileSync(path.join(PKG_DIR, 'glama.json'), 'utf8'));
   const smitheryYaml = readFileSync(path.join(PKG_DIR, 'smithery.yaml'), 'utf8');
 
-  assert.equal(pkg.version, '2.0.0');
-  assert.equal(serverJson.version, '2.0.0');
-  assert.equal(VERSION, '2.0.0');
+  assert.equal(pkg.version, '2.0.1');
+  assert.equal(serverJson.version, '2.0.1');
+  assert.equal(VERSION, '2.0.1');
   assert.equal(TOOL_COUNT, 20);
   assert.match(pkg.description, /20 zero-auth/);
   assert.match(serverJson.description, /20 zero-auth/);
@@ -95,7 +95,7 @@ test('sumlator-mcp STDIO bridge forwards JSON-RPC and handles parse/network erro
     },
     write: (s) => writes.push(s),
   });
-  assert.equal(capturedHeaders['User-Agent'], 'sumlator-mcp-stdio/2.0.0');
+  assert.equal(capturedHeaders['User-Agent'], 'sumlator-mcp-stdio/2.0.1');
   assert.equal(capturedHeaders['X-API-Key'], 'test-key');
   assert.equal(JSON.parse(writes[0]).id, 1);
 
