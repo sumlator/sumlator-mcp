@@ -6,7 +6,6 @@
 
 > **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed stdio bridge + free public Streamable HTTP endpoint (`https://sumlator.com/mcp`) backed by [sumlator.com](https://sumlator.com).
 
-
 ```bash
 # Connect in 5 seconds (zero API key, Streamable HTTP — works in Claude Code, Cursor, Windsurf, VS Code, Gemini CLI)
 claude mcp add --transport http sumlator https://sumlator.com/mcp
