@@ -47,7 +47,7 @@ test('packages/mcp-server metadata files are valid v2.0.1 and aligned', () => {
   assert.match(serverJson.description, /backlinks/i);
   assert.match(serverJson.description, /CVE/i);
   assert.match(smitheryYaml, /20 read-only tools/);
-  assert.ok(Array.isArray(glamaJson.maintainers) && glamaJson.maintainers.includes('tqpqpqp'));
+  assert.ok(Array.isArray(glamaJson.maintainers) && glamaJson.maintainers.includes('sumlator-team'));
   assert.match(formatHelpText(), /20 read-only tools/);
   assert.doesNotMatch(formatHelpText(), /\b9 read-only tools\b/);
 });
