@@ -65,6 +65,30 @@ Requires **Node.js 18+** (zero npm runtime dependencies):
 
 *(You can also run directly from GitHub with `["-y", "github:sumlator/sumlator-mcp"]`.)*
 
+### Option C — Official Multi-Arch Docker Container (GHCR Public, `linux/amd64` & `linux/arm64`)
+
+[![GHCR sumlator-mcp](https://img.shields.io/badge/GHCR-ghcr.io%2Fsumlator%2Fsumlator--mcp%3A2.1.0-09090b?style=flat&logo=docker)](https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp) [![Cursor Directory 1-Click MCP](https://img.shields.io/badge/Cursor_Directory-1--Click_MCP-09090b?style=flat)](https://grok-build.directory/plugins/sumlator)
+
+Run the non-root Node 22 Alpine container (`USER node`, zero API keys):
+
+```bash
+docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.1.0
+```
+
+```json
+{
+  "mcpServers": {
+    "sumlator": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/sumlator/sumlator-mcp:2.1.0"]
+    }
+  }
+}
+```
+
+- **1-Click Cursor Install:** [https://grok-build.directory/plugins/sumlator](https://grok-build.directory/plugins/sumlator)
+- **Public GHCR Package:** [https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp](https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp)
+
 ---
 
 ## 28 Available Read-Only Tools
