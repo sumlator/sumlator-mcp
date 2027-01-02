@@ -12,14 +12,18 @@ claude mcp add --transport http sumlator https://sumlator.com/mcp
 
 ![Sumlator MCP and Developer Portal](docs/screenshot-mcp.png)
 
-Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search, backlinks, infrastructure, and domain intelligence engine.
+Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to **[Sumlator](https://sumlator.com)** — the 100% free, zero-auth Open Web Intelligence platform uniting 4 pillars:
 
-- **Zero API Key Required** — all **28 read-only tools**, plus **MCP Resources** (`sumlator://`) and **6 Practitioner Prompts** (MCP 2025-03-26) work immediately out of the box
-- **7.2M+ Deep-Crawled Websites** (ZSTD raw HTML, scripts, HTTP headers, paths) with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` operators
-- **19.5M+ Multi-Source Ranked Catalog** (Chrome UX Report, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **7.8M+ Subdomains**
-- **126.1M Domain Archive & Backlinks Graph** (inbound referring domains, outbound links, and multi-competitor link intersection ordered by PageRank)
-- **9,200+ Technology Signatures** & **1,487 Tracked Web CVEs** (CISA KEV, FIRST EPSS, CVSS, aggregate exposure telemetry — anti-weaponization compliant)
-- **Zero Dependencies** — connect via Streamable HTTP (`https://sumlator.com/mcp`) or the Node.js 18+ STDIO bridge (`sumlator-mcp` v2.1.0)
+1. **Multi-Source Website Rankings (`19.5M+` domains · `9` independent sources · `238` countries):** Chrome CrUX, Cloudflare Radar, Tranco, Majestic, Cisco Umbrella, Open PageRank, Common Crawl, Host.io, and BuiltWith (plus `7.8M+` ranked subdomains).
+2. **Raw Web Stack Search Engine (`8.9M+` deep-crawled sites · `126.1M` archive & `1.53B` backlink edges):** Query raw HTML, scripts, HTTP headers, and paths with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` plus sub-3ms Common Crawl backlinks & Link Intersect.
+3. **Tech Stack & Infrastructure Intelligence (`9,200+` / `49K` signatures):** Automated detection across frameworks, CMS, e-commerce, CDNs, cloud/ASN hosting, DNS/MX providers, SaaS TXT verifications (`7.7M+` domains), and live stack migrations.
+4. **Security, OSINT & AI-Readiness (`SSL` · `Headers` · `SPF/DMARC` · `1,487` Web CVEs · `/llms.txt`):** All **28 read-only MCP tools**, **7 live Resources (`sumlator://`)**, and **6 Practitioner Prompts** (MCP 2025-03-26) work immediately over Streamable HTTP (`https://sumlator.com/mcp`) or zero-dep Node.js 18+ STDIO (`npx -y sumlator-mcp`) with zero API keys.
+
+### Try Online & Quality Inspection (Glama)
+
+[![sumlator/sumlator-mcp MCP server](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp)
+
+Inspect tools, view the live quality score, and test `sumlator/sumlator-mcp` online before installing on [Glama MCP Directory](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp).
 
 ---
 
