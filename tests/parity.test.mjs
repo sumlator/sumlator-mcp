@@ -90,18 +90,18 @@ function extractMcpPromptsFromSource(tsSource) {
   return [...block.matchAll(/^\s{4}name:\s*'([a-z0-9_]+)',/gm)].map((m) => m[1]);
 }
 
-test('packages/mcp-server metadata files are valid v2.1.0 and aligned (0 dependencies)', () => {
+test('packages/mcp-server metadata files are valid v2.1.1 and aligned (0 dependencies)', () => {
   const pkg = JSON.parse(readFileSync(path.join(PKG_DIR, 'package.json'), 'utf8'));
   const serverJson = JSON.parse(readFileSync(path.join(PKG_DIR, 'server.json'), 'utf8'));
   const glamaJson = JSON.parse(readFileSync(path.join(PKG_DIR, 'glama.json'), 'utf8'));
   const smitheryYaml = readFileSync(path.join(PKG_DIR, 'smithery.yaml'), 'utf8');
   const dockerfile = readFileSync(path.join(PKG_DIR, 'Dockerfile'), 'utf8');
 
-  assert.equal(pkg.version, '2.1.0');
+  assert.equal(pkg.version, '2.1.1');
   assert.equal(pkg.dependencies, undefined, 'packages/mcp-server must remain zero-dependency');
-  assert.equal(serverJson.version, '2.1.0');
-  assert.equal(serverJson.packages?.[0]?.version, '2.1.0');
-  assert.equal(VERSION, '2.1.0');
+  assert.equal(serverJson.version, '2.1.1');
+  assert.equal(serverJson.packages?.[0]?.version, '2.1.1');
+  assert.equal(VERSION, '2.1.1');
   assert.equal(TOOL_COUNT, 28);
 
   assert.match(pkg.description, /28 zero-auth/);
@@ -115,7 +115,7 @@ test('packages/mcp-server metadata files are valid v2.1.0 and aligned (0 depende
   assert.ok(Array.isArray(glamaJson.maintainers) && glamaJson.maintainers.includes('sumlator-team'));
 
   const help = formatHelpText();
-  assert.match(help, /v2\.1\.0/);
+  assert.match(help, /v2\.1\.1/);
   assert.match(help, /28 read-only tools, resources & prompts/);
   assert.doesNotMatch(help, /\b(9|20) read-only tools\b/);
 
@@ -216,7 +216,7 @@ test('sumlator-mcp STDIO bridge forwards all 3 MCP pillars and protocol methods 
       write: (s) => writes.push(s),
     });
 
-    assert.equal(capturedHeaders['User-Agent'], 'sumlator-mcp-stdio/2.1.0');
+    assert.equal(capturedHeaders['User-Agent'], 'sumlator-mcp-stdio/2.1.1');
     assert.equal(capturedHeaders.Accept, 'application/json, text/event-stream');
     assert.equal(capturedHeaders['X-API-Key'], 'test-key');
     assert.equal(capturedBody.method, method);
