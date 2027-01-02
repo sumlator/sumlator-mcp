@@ -1,8 +1,8 @@
 {
   "name": "sumlator-mcp",
   "mcpName": "io.github.sumlator/sumlator-mcp",
-  "version": "2.1.0",
-  "description": "Official zero-auth MCP server for Sumlator — Global Website Rankings & Live Web Stack Search: 19.5M+ ranked domains (9 sources/238 countries), 9.0M+ deep-crawled sites, 50,000+ tracked technologies, 126.1M backlinks & live SSL/header/CVE/llms.txt audits (28 tools, 7 resources, 6 prompts).",
+  "version": "2.1.1",
+  "description": "Official MCP server for Sumlator \u2014 28 zero-auth MCP tools, Resources & Prompts: Global Website Rankings (19.5M+ domains / 9 sources / 238 countries), 9.0M+ live web stack search, 50,000+ tracked technologies, 126.1M backlinks & live SSL/header/CVE/llms.txt audits.",
   "type": "module",
   "license": "MIT",
   "bin": {
