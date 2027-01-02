@@ -2,7 +2,7 @@
   "name": "sumlator-mcp",
   "mcpName": "io.github.sumlator/sumlator-mcp",
   "version": "2.1.0",
-  "description": "Official Model Context Protocol (MCP) Server for Sumlator — 28 zero-auth read-only tools + MCP Resources & Prompts for raw web stack search (7.2M+ deep crawled, 126.1M archive & backlinks), 19.5M+ rankings, 9,200+ tech signatures, reverse IP/stack/ownership, migrations & 1,487 tracked web CVEs.",
+  "description": "Official zero-auth MCP server for Sumlator — Global Website Rankings & Live Web Stack Search: 19.5M+ ranked domains (9 sources/238 countries), 9.0M+ deep-crawled sites, 50,000+ tracked technologies, 126.1M backlinks & live SSL/header/CVE/llms.txt audits (28 tools, 7 resources, 6 prompts).",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -21,6 +21,7 @@
     "node": ">=18.0.0"
   },
   "keywords": [
+    "website-rankings",
     "mcp",
     "mcp-server",
     "model-context-protocol",
