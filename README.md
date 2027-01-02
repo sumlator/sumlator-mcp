@@ -44,6 +44,18 @@ claude mcp add --transport http sumlator https://sumlator.com/mcp
 }
 ```
 
+**Agent Foundation (`a13n`) Harness UI (`mcp/sumlator.yaml`):**
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-sumlator
+name: Sumlator
+transport:
+  url: https://sumlator.com/mcp
+```
+
+See the [Agent Foundation Sumlator listing](https://a13n.dev/integrations/#sumlator) for Service Console, `service.toml`, and Harness UI snippets.
+
 ### Option B — STDIO Bridge (Claude Desktop / Any STDIO Host)
 
 Requires **Node.js 18+** (zero npm runtime dependencies):
