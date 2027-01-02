@@ -1,13 +1,24 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
+[![npm](https://img.shields.io/npm/v/sumlator-mcp?color=09090b)](https://www.npmjs.com/package/sumlator-mcp) [![Glama](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25889302.svg)](https://doi.org/10.5281/zenodo.25889302) · [Chrome Web Store](https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl) · [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago) · [Live Portal](https://sumlator.github.io/sumlator-mcp/)
 
-> Live docs & setup portal: https://sumlator.github.io/sumlator-mcp/
-
-> **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed stdio bridge + free public Streamable HTTP endpoint (`https://sumlator.com/mcp`) backed by [sumlator.com](https://sumlator.com).
+**100% Free, Zero-Auth Open Web Intelligence MCP (`28` tools · `7` resources · `6` prompts)** backed by **[Sumlator](https://sumlator.com)**: **(1) Multi-Source Website Rankings** (`19.5M+` domains · `9` independent sources · `238` countries), **(2) Raw Web Stack Search** (`8.9M+` crawled sites · `126.1M` archive & `1.53B` backlinks), **(3) Tech Stack & Infrastructure** (`9,200+` / `49K` signatures), and **(4) Live Security, OSINT & AI-Readiness** (`SSL` · `Headers A+..F` · `SPF/DMARC` · `Web CVEs` · `/llms.txt`).
 
 ```bash
-# Connect in 5 seconds (zero API key, Streamable HTTP — works in Claude Code, Cursor, Windsurf, VS Code, Gemini CLI)
+# Connect in 5 seconds (zero API key — Claude Code, Cursor, Windsurf, VS Code, Cline, Gemini)
 claude mcp add --transport http sumlator https://sumlator.com/mcp
+```
+
+```json
+// Example live response from `domain_profile("cloudflare.com")` (zero auth):
+{
+  "domain": "cloudflare.com",
+  "global_rank": 34,
+  "pagerank": 9.78,
+  "total_countries": 211,
+  "sources": { "tranco_rank": 2, "opr_rank": 11, "umbrella_rank": 84, "majestic_rank": 145, "cf_radar_rank": 200, "crux_rank": 5000 },
+  "tech": { "security_grade": "A+", "dns_provider": "Cloudflare", "email_provider": "Cloudflare Email Security", "has_spf": true, "has_dmarc": true }
+}
 ```
 
 ![Sumlator MCP and Developer Portal](docs/screenshot-mcp.png)
