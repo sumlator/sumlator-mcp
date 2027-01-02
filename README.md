@@ -15,12 +15,12 @@ claude mcp add --transport http sumlator https://sumlator.com/mcp
 
 Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search, backlinks, infrastructure, and domain intelligence engine.
 
-- **Zero API Key Required** — all **20 read-only tools** work immediately out of the box
+- **Zero API Key Required** — all **28 read-only tools**, plus **MCP Resources** (`sumlator://`) and **6 Practitioner Prompts** (MCP 2025-03-26) work immediately out of the box
 - **7.2M+ Deep-Crawled Websites** (ZSTD raw HTML, scripts, HTTP headers, paths) with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` operators
-- **19.5M+ Multi-Source Ranked Catalog** (Chrome UX Report, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **4.4M+ Subdomains**
-- **126.1M Domain Archive & Backlinks Graph** (inbound referring domains & outbound linked domains ordered by PageRank)
+- **19.5M+ Multi-Source Ranked Catalog** (Chrome UX Report, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **7.8M+ Subdomains**
+- **126.1M Domain Archive & Backlinks Graph** (inbound referring domains, outbound links, and multi-competitor link intersection ordered by PageRank)
 - **9,200+ Technology Signatures** & **1,487 Tracked Web CVEs** (CISA KEV, FIRST EPSS, CVSS, aggregate exposure telemetry — anti-weaponization compliant)
-- **Zero Dependencies** — connect via Streamable HTTP (`https://sumlator.com/mcp`) or the Node.js 18+ STDIO bridge
+- **Zero Dependencies** — connect via Streamable HTTP (`https://sumlator.com/mcp`) or the Node.js 18+ STDIO bridge (`sumlator-mcp` v2.1.0)
 
 ---
 
@@ -54,15 +54,17 @@ Requires **Node.js 18+** (zero npm runtime dependencies):
   "mcpServers": {
     "sumlator": {
       "command": "npx",
-      "args": ["-y", "github:sumlator/sumlator-mcp"]
+      "args": ["-y", "sumlator-mcp"]
     }
   }
 }
 ```
 
+*(You can also run directly from GitHub with `["-y", "github:sumlator/sumlator-mcp"]`.)*
+
 ---
 
-## 20 Available Read-Only Tools
+## 28 Available Read-Only Tools
 
 | Tool | Description | Example Arguments |
 |---|---|---|
@@ -86,6 +88,45 @@ Requires **Node.js 18+** (zero npm runtime dependencies):
 | `get_infra_ecosystems` | Market share of email providers, DNS hosts, and TLS certificate authorities by rank tier, security adoption, and common pairings | `{"kind": "email", "limit": 25}` |
 | `email_exposure` | Live check for exposed email addresses in raw HTML (`mailto:`, text, JSON-LD, comments, scripts); returns masked addresses only | `{"domain": "example.com"}` |
 | `get_tech_alternatives` | Competitor alternatives used instead of a given product, with distinct-site counts, share, and platform split by country/rank tier | `{"tech": "yoast-seo", "country": "US"}` |
+| `compare_domains` | Side-by-side comparison of 2–5 domains across global rank, CrUX, Open PageRank, security grade, tech stack, CDN/DNS/hosting, backlinks, and head-to-head diff | `{"domains": ["stripe.com", "adyen.com"]}` |
+| `link_intersect` | Find referring domains linking to 2–4 competitor domains while optionally excluding domains already linking to a target domain | `{"competitors": ["stripe.com", "adyen.com"], "target": "checkout.com", "limit": 25}` |
+| `live_security_check` | Real-time SSRF-safe TLS/SSL certificate, HTTP security headers & redirects, DNS/SPF/DMARC/DNSSEC, and `robots.txt`/`llms.txt` AI-readiness probes | `{"domain": "stripe.com"}` |
+| `subdomains_lookup` | Discover indexed ranked subdomains immediately (`7.8M+` catalog), with optional live Certificate Transparency & DNS recon (`include_ct: true`) | `{"domain": "github.com", "limit": 50}` |
+| `brand_safety_check` | Evaluate domain trustworthiness via 5-pillar trust score, domain age, optional real-time DNS blocklist check, and recent security/lookalike radar signals | `{"domain": "github.com", "include_blocklists": true}` |
+| `list_expired_domains` | Browse indexed expired/dropped domain candidates filtered by TLD, keyword, and minimum Open PageRank (`pr`, `rank`, or `fresh` sort) | `{"tld": "io", "min_pr": 4, "limit": 25}` |
+| `domain_alternatives` | Find similar websites and direct competitors by category, market overlap, technology stack, and Common Crawl co-citations | `{"domain": "stripe.com", "limit": 15}` |
+| `get_open_dataset` | Read CC BY 4.0 Sumlator open dataset snapshots directly from memory (`top-1000-global`, `ai-economy-index`, `tech-market-share`, and 5 more) | `{"name": "ai-economy-index", "limit": 50}` |
+
+---
+
+## MCP Resources (`sumlator://`)
+
+Read structured JSON snapshots directly via `resources/list`, `resources/templates/list`, and `resources/read`:
+
+| URI / Template | Kind | Description |
+|---|---|---|
+| `sumlator://index/metrics` | Static | Live catalog scale, tracked technology signatures, CrUX country coverage, and index freshness snapshot |
+| `sumlator://datasets/ai-economy-index` | Static | CC BY 4.0 snapshot of AI crawler policies, `llms.txt` adoption, and bot governance across ranked domains |
+| `sumlator://datasets/countries-238-summary` | Static | CC BY 4.0 summary of Chrome UX Report (CrUX) country/territory markets and domain coverage |
+| `sumlator://cves/summary` | Static | Aggregate statistics of tracked web infrastructure CVEs, CISA KEV advisories, and affected ecosystems (defensive only) |
+| `sumlator://domain/{domain}` | Template | Compact ranking, technology stack, categories, and cached Core Web Vitals snapshot for any public domain |
+| `sumlator://cve/{id}` | Template | Defensive CVE advisory record (CVSS, KEV, affected versions, patch guidance) for a valid `CVE-YYYY-NNNNN` ID |
+| `sumlator://datasets/{name}` | Template | Read any of the 8 CC BY 4.0 Sumlator open datasets (capped at 100 rows by default for agent context efficiency) |
+
+---
+
+## MCP Prompts (6 Practitioner Workflows)
+
+Invoke ready-to-run multi-tool workflows via `prompts/list` and `prompts/get`:
+
+| Prompt | Arguments | Workflow |
+|---|---|---|
+| `security_audit_domain` | `domain` (required) | Structured defensive security audit (profile, live TLS/headers/DNS/AI checks, audit score, email exposure) with CI remediation guidance |
+| `competitor_gap_analysis` | `domain`, `competitors` (required) | Benchmark a domain against competitors across tech stack, security posture, alternatives, and backlink intersection gaps |
+| `osint_infra_recon` | `target` (required) | Defensive public-signal infrastructure recon across reverse IP, shared hosting/ASN graph, brand network, and subdomains |
+| `ai_readiness_review` | `domain` (required) | Review `robots.txt` AI bot directives, `llms.txt` presence, and structured discovery readiness vs. the AI Economy Index |
+| `cve_exposure_brief` | `cve_id`, `tech` (optional) | Defensive CVE and affected technology ecosystem briefing (strictly anti-weaponization: never enumerates vulnerable targets) |
+| `backlink_intersect_brief` | `target`, `competitors` (required) | Prioritize referring domains shared by 2–4 competitors that do not yet link to the target domain, ranked by PageRank & TLD quality |
 
 ---
 
@@ -113,7 +154,7 @@ Customize cards at https://sumlator.com/badge
 - **Technology Migrations:** https://sumlator.com/migrations
 - **Live Infrastructure Radar:** https://sumlator.com/radar
 - **Open Datasets (Parquet / CSV):** https://sumlator.com/datasets
-- **Companion CLI (`sumlator` v2.0):** https://github.com/sumlator/sumlator-cli
+- **Companion CLI (`sumlator` v2.1):** https://github.com/sumlator/sumlator-cli
 - **GitHub Action Security Audit (SARIF 2.1.0 + CVE Gate):** https://github.com/sumlator/sumlator-security-audit
 - **Google Sheets Formulas (`=SUMLATOR_BULK`):** https://github.com/sumlator/sumlator-sheets
 - **API & MCP Documentation:** https://sumlator.com/developers
