@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sumlator MCP Server — 20 Zero-Auth Web Stack, OSINT &amp; CVE Tools</title>
-  <meta name="description" content="Official zero-auth MCP server for Sumlator: 20 read-only tools for 6.6M+ raw HTML/header search, 126.1M backlinks, 19.39M rankings, IP/ASN/RPKI &amp; web CVE telemetry.">
+  <title>Sumlator MCP Server v2.1.0 — 28 Zero-Auth Tools for 19.5M+ Website Rankings, Web Stack &amp; Security</title>
+  <meta name="description" content="Official zero-auth MCP server for Sumlator (v2.1.0): 28 read-only tools, 7 resources &amp; 6 prompts for 19.5M+ 9-source website rankings (238 countries), 8.9M+ raw web stack search, 126.1M backlinks, 9,200+ tech signatures &amp; live security/AI-readiness audits.">
   <link rel="canonical" href="https://sumlator.github.io/sumlator-mcp/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sumlator Official MCP Server (20 Zero-Auth Tools)">
-  <meta property="og:description" content="Streamable HTTP (https://sumlator.com/mcp) and zero-dependency Node 18+ STDIO bridge for Claude Code, Cursor, Windsurf, VS Code, Claude Desktop &amp; Gemini CLI.">
+  <meta property="og:title" content="Sumlator Official MCP Server v2.1.0 (28 Zero-Auth Tools · 19.5M+ Website Rankings)">
+  <meta property="og:description" content="Streamable HTTP (https://sumlator.com/mcp), npm STDIO bridge, and Public GHCR Docker image for Claude Code, Cursor, Windsurf, VS Code, Claude Desktop &amp; Gemini CLI.">
   <meta property="og:url" content="https://sumlator.github.io/sumlator-mcp/">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Official MCP Server — 20 Zero-Auth Read-Only Tools", "url": "https://sumlator.github.io/sumlator-mcp/", "description": "Connect Claude Code, Cursor, Windsurf, VS Code, Claude Desktop, or Gemini CLI to Sumlator's 20 zero-auth read-only web stack, OSINT, backlinks, and CVE MCP tools."}, {"@type": "SoftwareApplication", "name": "Sumlator Official MCP Server (sumlator-mcp)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Cross-platform", "softwareVersion": "2.0.1", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/sumlator/sumlator-mcp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Sumlator Official MCP Server v2.1.0 — 28 Zero-Auth Read-Only Tools","url":"https://sumlator.github.io/sumlator-mcp/","description":"Connect Claude Code, Cursor, Windsurf, VS Code, Claude Desktop, or Gemini CLI to Sumlator's 28 zero-auth read-only MCP tools covering 19.5M+ multi-source website rankings (9 sources, 238 countries), 8.9M+ raw web stack search, 126.1M backlinks, and live security/AI-readiness audits."},{"@type":"SoftwareApplication","name":"Sumlator Official MCP Server (sumlator-mcp)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform","softwareVersion":"2.1.0","license":"https://opensource.org/licenses/MIT","url":"https://github.com/sumlator/sumlator-mcp","sameAs":["https://www.npmjs.com/package/sumlator-mcp","https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp","https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest","https://grok-build.directory/plugins/sumlator","https://doi.org/10.5281/zenodo.25889302"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Sumlator","url":"https://sumlator.com"}}]}</script>
   <style>
     :root {
       --bg: #09090b;
@@ -41,14 +41,18 @@
     .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 20px 64px; }
     header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
     .brand { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-    .badge { font-size: 11px; padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge { font-size: 11px; padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; }
+    a.badge:hover { color: var(--fg); border-color: var(--fg); }
     nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
     nav a { text-decoration: none; color: var(--muted); }
     nav a:hover { color: var(--fg); }
     .hero { padding: 30px 0 24px; border-bottom: 1px solid var(--border); }
     h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.15; }
-    .lead { margin: 0 0 16px; max-width: 820px; color: var(--muted); font-size: 15px; }
-    .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .lead { margin: 0 0 14px; max-width: 880px; color: var(--muted); font-size: 15px; }
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0 0 18px; }
+    .pillar { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 11px 13px; font-size: 12.5px; color: var(--muted); }
+    .pillar strong { display: block; color: var(--fg); font-size: 13px; margin-bottom: 3px; }
+    .badges-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 5px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); cursor: pointer; }
     .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -67,7 +71,7 @@
     .copy-btn { font-size: 12px; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--code-bg); color: var(--fg); cursor: pointer; white-space: nowrap; }
     .copy-btn:hover { border-color: var(--fg); }
     .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .filter-input { width: 100%; max-width: 360px; padding: 7px 11px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); font-size: 13px; }
+    .filter-input { width: 100%; max-width: 380px; padding: 7px 11px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); font-size: 13px; }
     .filter-count { font-size: 12px; color: var(--muted); }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -85,42 +89,56 @@
 <body>
   <div class="wrap">
     <header>
-      <a class="brand" href="https://sumlator.com">Sumlator MCP Server <span class="badge">v2.0.1 · MIT · Zero Auth</span></a>
+      <a class="brand" href="https://sumlator.com">Sumlator MCP Server <span class="badge">v2.1.0 · MIT · Zero Auth</span></a>
       <nav aria-label="Primary links">
+        <a href="https://sumlator.com/top">Website Rankings</a>
+        <a href="https://sumlator.com/explorer">Raw Search</a>
         <a href="https://sumlator.com/mcp">Endpoint (/mcp)</a>
         <a href="https://sumlator.com/developers">API &amp; MCP Docs</a>
-        <a href="https://sumlator.com/explorer">Raw Search</a>
-        <a href="https://sumlator.github.io/sumlator-open-datasets/">Open Datasets</a>
+        <a href="https://sumlator.github.io/sumlator-open-datasets/">36 Datasets</a>
         <a href="https://github.com/sumlator/sumlator-mcp">GitHub Repo</a>
       </nav>
     </header>
 
     <div class="hero">
-      <h1>Official Sumlator MCP Server (20 Zero-Auth Tools)</h1>
-      <p class="lead">Connect Claude Code, Cursor, Windsurf, VS Code, Claude Desktop, or Gemini CLI directly to <a href="https://sumlator.com">Sumlator</a> over Streamable HTTP (<code>https://sumlator.com/mcp</code>) or our zero-dependency Node.js 18+ STDIO bridge. Read-only, MIT licensed, no API key required.</p>
-      <div class="badges-row">
-        <a class="badge" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest" target="_blank" rel="noopener">Official MCP Registry: io.github.sumlator/sumlator-mcp (v2.0.1)</a>
-        <a class="badge" href="https://www.npmjs.com/package/sumlator-mcp" target="_blank" rel="noopener">npm: npx -y sumlator-mcp</a>
-        <a class="badge" href="https://glama.ai/mcp/servers/sumlator/sumlator-mcp" target="_blank" rel="noopener">Glama MCP Listed</a>
-        <a class="badge" href="https://www.pulsemcp.com/submit/kQo9smMGmfoyh2Rh3Aus7JMC" target="_blank" rel="noopener">PulseMCP Listed</a>
-        <a class="badge" href="https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp" target="_blank" rel="noopener">GHCR: ghcr.io/sumlator/sumlator-mcp</a>
-<span class="badge">Streamable HTTP + STDIO + Docker</span>
+      <h1>Official Sumlator MCP Server v2.1.0 (28 Zero-Auth Tools · 7 Resources · 6 Prompts)</h1>
+      <p class="lead">Connect Claude Code, Cursor, Windsurf, VS Code, Claude Desktop, or Gemini CLI directly to <a href="https://sumlator.com">Sumlator</a> over Streamable HTTP (<code>https://sumlator.com/mcp</code>), our zero-dependency Node.js 18+ STDIO bridge (<code>npx -y sumlator-mcp</code>), or our public multi-arch GHCR Docker container. 100% read-only, MIT licensed, zero API key required.</p>
+
+      <div class="pillars">
+        <div class="pillar"><strong>1. Multi-Source Website Rankings</strong>19.5M+ domains · 9 independent public sources (CrUX, Cloudflare Radar, Tranco, Majestic, Umbrella, Open PageRank, Common Crawl, Host.io, BuiltWith) · 238 countries.</div>
+        <div class="pillar"><strong>2. Raw Web Stack Search Engine</strong>8.9M+ deep-crawled sites + 126.1M archive &amp; 1.53B backlink edges searchable via <code>html:</code>, <code>header:</code>, <code>body:</code>, <code>path:</code>, <code>tech:</code>, and <code>schema:</code>.</div>
+        <div class="pillar"><strong>3. Tech Stack &amp; Infrastructure</strong>9,200+ signatures, DNS/CDN/Email/ASN/RPKI telemetry, reverse stack lookups, brand networks &amp; stack migrations.</div>
+        <div class="pillar"><strong>4. Security, OSINT &amp; AI-Readiness</strong>Live HTTP headers (<code>A+..F</code>), SSL/TLS, SPF/DMARC, aggregate web CVE telemetry, <code>robots.txt</code> AI crawlers &amp; <code>/llms.txt</code> audits.</div>
       </div>
+
+      <div class="badges-row">
+        <a class="badge" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest" target="_blank" rel="noopener">Official MCP Registry: v2.1.0</a>
+        <a class="badge" href="https://www.npmjs.com/package/sumlator-mcp" target="_blank" rel="noopener">npm: sumlator-mcp</a>
+        <a class="badge" href="https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp" target="_blank" rel="noopener">GHCR Public: ghcr.io/sumlator/sumlator-mcp:2.1.0</a>
+        <a class="badge" href="https://grok-build.directory/plugins/sumlator" target="_blank" rel="noopener">Cursor Directory (1-Click MCP)</a>
+        <a class="badge" href="https://glama.ai/mcp/servers/sumlator/sumlator-mcp" target="_blank" rel="noopener">Glama MCP Listed</a>
+        <a class="badge" href="https://doi.org/10.5281/zenodo.25889302" target="_blank" rel="noopener">CERN Zenodo DOI: 10.5281/zenodo.25889302</a>
+        <a class="badge" href="https://pypi.org/project/sumlator/" target="_blank" rel="noopener">PyPI: pip install sumlator</a>
+        <a class="badge" href="https://pkg.go.dev/github.com/sumlator/sumlator-go" target="_blank" rel="noopener">pkg.go.dev: sumlator-go</a>
+        <a class="badge" href="https://packagist.org/packages/sumlator/sumlator" target="_blank" rel="noopener">Packagist: sumlator/sumlator</a>
+      </div>
+
       <div class="cta-row">
         <button type="button" class="btn btn-primary copy-btn" data-copy="claude mcp add --transport http sumlator https://sumlator.com/mcp">Copy Claude Code Install</button>
-        <a class="btn" href="https://github.com/sumlator/sumlator-mcp/releases/tag/v2.0.1">Release v2.0.1</a>
-        <a class="btn" href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest" target="_blank" rel="noopener">Official MCP Registry</a>
-        <a class="btn" href="https://sumlator.com/.well-known/ai-catalog.json">ai-catalog.json</a>
-        <a class="btn" href="https://sumlator.com/developers">Full API Docs</a>
-        <a class="btn" href="https://gist.github.com/sumlator/4b8884ecb35ace6c0479d9505ac42635" target="_blank" rel="noopener">6-Client Setup Gist</a>
+        <button type="button" class="btn copy-btn" data-copy="docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.1.0">Copy GHCR Docker Run</button>
+        <a class="btn" href="https://github.com/sumlator/sumlator-mcp/releases/tag/v2.1.0">Release v2.1.0</a>
+        <a class="btn" href="https://grok-build.directory/plugins/sumlator" target="_blank" rel="noopener">Install in Cursor</a>
+        <a class="btn" href="https://sumlator.com/.well-known/mcp/server-card.json">server-card.json</a>
+        <a class="btn" href="https://sumlator.com/developers">OpenAPI 3.1 Docs</a>
       </div>
+
       <div class="metrics">
-        <div class="metric"><strong>20 Tools</strong><span>100% read-only · Zero API key</span></div>
-        <div class="metric"><strong>6.62M+</strong><span>Passively crawled sites · 9,200+ techs</span></div>
-        <div class="metric"><strong>19.39M+</strong><span>Multi-source ranked global domains</span></div>
+        <div class="metric"><strong>19.5M+</strong><span>9-source ranked domains · 238 countries</span></div>
+        <div class="metric"><strong>28 Tools</strong><span>+ 7 Resources + 6 Prompts · Zero Auth</span></div>
+        <div class="metric"><strong>8.9M+ Sites</strong><span>Raw HTML/header index · 9,200+ techs</span></div>
         <div class="metric"><strong>126.1M / 1.53B</strong><span>Common Crawl backlink graph CSR</span></div>
-        <div class="metric"><strong>6,824 CVEs</strong><span>Aggregate telemetry · Zero target lists</span></div>
-        <div class="metric"><strong>0 Deps</strong><span>Node 18+ built-in fetch · MIT</span></div>
+        <div class="metric"><strong>36 Datasets</strong><span>CC BY 4.0 · 10 Public Kaggle Notebooks</span></div>
+        <div class="metric"><strong>0 Deps</strong><span>Node 18+ fetch · Multi-arch GHCR</span></div>
       </div>
     </div>
 
@@ -141,7 +159,7 @@
     }
   }
 }">Copy</button></div>
-          <div class="card-sub">Add to <code>mcp.json</code></div>
+          <div class="card-sub">Add to <code>mcp.json</code> or use <a href="https://grok-build.directory/plugins/sumlator" target="_blank" rel="noopener">Cursor Directory</a></div>
           <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;sumlator&quot;: {
@@ -152,14 +170,11 @@
 }</code></pre>
         </div>
         <div class="card">
-          <div class="card-head"><span>Claude Desktop (STDIO)</span><button type="button" class="copy-btn" data-copy="{
+          <div class="card-head"><span>Claude Desktop (npm STDIO)</span><button type="button" class="copy-btn" data-copy="{
   &quot;mcpServers&quot;: {
     &quot;sumlator&quot;: {
       &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [
-        &quot;-y&quot;,
-        &quot;sumlator-mcp&quot;
-      ]
+      &quot;args&quot;: [&quot;-y&quot;, &quot;sumlator-mcp&quot;]
     }
   }
 }">Copy</button></div>
@@ -168,13 +183,15 @@
   &quot;mcpServers&quot;: {
     &quot;sumlator&quot;: {
       &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [
-        &quot;-y&quot;,
-        &quot;sumlator-mcp&quot;
-      ]
+      &quot;args&quot;: [&quot;-y&quot;, &quot;sumlator-mcp&quot;]
     }
   }
 }</code></pre>
+        </div>
+        <div class="card">
+          <div class="card-head"><span>Public Docker / GHCR (Multi-Arch)</span><button type="button" class="copy-btn" data-copy="docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.1.0">Copy</button></div>
+          <div class="card-sub"><code>linux/amd64</code> + <code>linux/arm64</code> non-root container</div>
+          <pre><code>docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.1.0</code></pre>
         </div>
         <div class="card">
           <div class="card-head"><span>Gemini CLI</span><button type="button" class="copy-btn" data-copy="{
@@ -193,41 +210,14 @@
   }
 }</code></pre>
         </div>
-        <div class="card">
-          <div class="card-head"><span>Docker / GHCR (STDIO)</span><button type="button" class="copy-btn" data-copy="{
-  &quot;mcpServers&quot;: {
-    &quot;sumlator&quot;: {
-      &quot;command&quot;: &quot;docker&quot;,
-      &quot;args&quot;: [
-        &quot;run&quot;,
-        &quot;-i&quot;,
-        &quot;--rm&quot;,
-        &quot;ghcr.io/sumlator/sumlator-mcp:latest&quot;
-      ]
-    }
-  }
-}">Copy</button></div>
-          <div class="card-sub">Official container on <code>ghcr.io/sumlator/sumlator-mcp</code></div>
-          <pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;sumlator&quot;: {
-      &quot;command&quot;: &quot;docker&quot;,
-      &quot;args&quot;: [
-        &quot;run&quot;, &quot;-i&quot;, &quot;--rm&quot;,
-        &quot;ghcr.io/sumlator/sumlator-mcp:latest&quot;
-      ]
-    }
-  }
-}</code></pre>
-        </div>
       </div>
     </section>
 
     <section id="tools">
-      <h2>20 Available Read-Only MCP Tools</h2>
+      <h2>28 Available Read-Only MCP Tools (v2.1.0)</h2>
       <div class="filter-bar">
-        <input id="tool-filter" class="filter-input" type="search" placeholder="Filter tools (e.g. cve, backlinks, ip, html, brand)..." aria-label="Filter MCP tools">
-        <span id="tool-count" class="filter-count">Showing 20 of 20 tools</span>
+        <input id="tool-filter" class="filter-input" type="search" placeholder="Filter 28 tools (e.g. rank, cve, backlinks, ai, html, compare, dataset)..." aria-label="Filter MCP tools">
+        <span id="tool-count" class="filter-count">Showing 28 of 28 tools</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -240,141 +230,219 @@
             </tr>
           </thead>
           <tbody id="tool-rows">
-            <tr data-search="explore_domains raw search raw web stack search (`html:`, `header:`, `body:`, `title:`, `tech:`, `path:`, `schema:`, `server:`, `sec:`, `ca:`, `has:hsts`, `has:csp`, `spf:`, `country:`, `tld:`, `rank:&lt;=50000`) across 6.6m+ crawled sites">
-  <td><code>explore_domains</code><div class="cat">Raw Search</div></td>
-  <td>Raw web stack search (`html:`, `header:`, `body:`, `title:`, `tech:`, `path:`, `schema:`, `server:`, `sec:`, `ca:`, `has:hsts`, `has:csp`, `spf:`, `country:`, `tld:`, `rank:&lt;=50000`) across 6.6M+ crawled sites</td>
-  <td><pre class="ex"><code>{&quot;q&quot;: &quot;html:\&quot;js.stripe.com\&quot; tech:next-js&quot;, &quot;limit&quot;: 10}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;html:\&quot;js.stripe.com\&quot; tech:next-js&quot;, &quot;limit&quot;: 10}">Copy JSON</button></td>
-</tr><tr data-search="domain_profile domain intel multi-source global ranking (19.39m+ domains), dns/email/cdn/hosting, ssl, security grade, passive cve advisories, and /llms.txt status">
-  <td><code>domain_profile</code><div class="cat">Domain Intel</div></td>
-  <td>Multi-source global ranking (19.39M+ domains), DNS/Email/CDN/Hosting, SSL, Security Grade, passive CVE advisories, and /llms.txt status</td>
-  <td><pre class="ex"><code>{&quot;domain&quot;: &quot;cloudflare.com&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;cloudflare.com&quot;}">Copy JSON</button></td>
-</tr><tr data-search="search_domains domain intel fast prefix lookup across 19.39m+ ranked global domains">
-  <td><code>search_domains</code><div class="cat">Domain Intel</div></td>
-  <td>Fast prefix lookup across 19.39M+ ranked global domains</td>
-  <td><pre class="ex"><code>{&quot;query&quot;: &quot;cloudflare&quot;, &quot;limit&quot;: 10}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;query&quot;: &quot;cloudflare&quot;, &quot;limit&quot;: 10}">Copy JSON</button></td>
-</tr><tr data-search="bulk_rank_lookup domain intel batch lookup of global ranks, crux buckets, open pagerank, dns/email, and security grade for up to 50 domains in one call">
-  <td><code>bulk_rank_lookup</code><div class="cat">Domain Intel</div></td>
-  <td>Batch lookup of global ranks, CrUX buckets, Open PageRank, DNS/Email, and Security Grade for up to 50 domains in one call</td>
-  <td><pre class="ex"><code>{&quot;domains&quot;: [&quot;vercel.com&quot;, &quot;netlify.com&quot;, &quot;cloudflare.com&quot;]}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;domains&quot;: [&quot;vercel.com&quot;, &quot;netlify.com&quot;, &quot;cloudflare.com&quot;]}">Copy JSON</button></td>
-</tr><tr data-search="backlinks_lookup graph &amp; links query common crawl 126.1m-domain / 1.53b-edge inbound referring domains or outbound linked domains sorted by pagerank (&lt; 3ms csr)">
-  <td><code>backlinks_lookup</code><div class="cat">Graph &amp; Links</div></td>
-  <td>Query Common Crawl 126.1M-domain / 1.53B-edge inbound referring domains or outbound linked domains sorted by PageRank (&lt; 3ms CSR)</td>
-  <td><pre class="ex"><code>{&quot;domain&quot;: &quot;stripe.com&quot;, &quot;direction&quot;: &quot;inbound&quot;, &quot;limit&quot;: 15}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;stripe.com&quot;, &quot;direction&quot;: &quot;inbound&quot;, &quot;limit&quot;: 15}">Copy JSON</button></td>
-</tr><tr data-search="reverse_stack_lookup osint &amp; recon reverse-lookup sites sharing &lt;script src&gt;, http header, /path, technology, or raw snippet across 6.6m+ crawled sites">
-  <td><code>reverse_stack_lookup</code><div class="cat">OSINT &amp; Recon</div></td>
-  <td>Reverse-lookup sites sharing &lt;script src&gt;, HTTP header, /path, technology, or raw snippet across 6.6M+ crawled sites</td>
-  <td><pre class="ex"><code>{&quot;q&quot;: &quot;js.stripe.com&quot;, &quot;limit&quot;: 15}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;js.stripe.com&quot;, &quot;limit&quot;: 15}">Copy JSON</button></td>
-</tr><tr data-search="reverse_ip_lookup osint &amp; recon reverse ip and /24 subnet neighbor lookup across 6.0m+ dns records and asn ownership (ssrf-protected)">
-  <td><code>reverse_ip_lookup</code><div class="cat">OSINT &amp; Recon</div></td>
-  <td>Reverse IP and /24 subnet neighbor lookup across 6.0M+ DNS records and ASN ownership (SSRF-protected)</td>
-  <td><pre class="ex"><code>{&quot;q&quot;: &quot;1.1.1.1&quot;, &quot;subnet&quot;: true}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;1.1.1.1&quot;, &quot;subnet&quot;: true}">Copy JSON</button></td>
-</tr><tr data-search="trace_infra_footprint osint &amp; recon multi-hop infrastructure pivot (domain &lt;-&gt; subdomain &lt;-&gt; ip &lt;-&gt; /24 subnet &lt;-&gt; custom ns) with automatic cdn/shared super-node guard">
-  <td><code>trace_infra_footprint</code><div class="cat">OSINT &amp; Recon</div></td>
-  <td>Multi-hop infrastructure pivot (Domain &lt;-&gt; Subdomain &lt;-&gt; IP &lt;-&gt; /24 Subnet &lt;-&gt; Custom NS) with automatic CDN/Shared Super-Node Guard</td>
-  <td><pre class="ex"><code>{&quot;q&quot;: &quot;example.com&quot;, &quot;depth&quot;: 2}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;example.com&quot;, &quot;depth&quot;: 2}">Copy JSON</button></td>
-</tr><tr data-search="lookup_brand_network osint &amp; recon reverse brand ownership via shared adsense (ca-pub-*), gtm/ga4/meta pixel ids, ads.txt sellers, sameas social links, and favicon_mmh3 hash">
-  <td><code>lookup_brand_network</code><div class="cat">OSINT &amp; Recon</div></td>
-  <td>Reverse brand ownership via shared AdSense (ca-pub-*), GTM/GA4/Meta Pixel IDs, ads.txt sellers, sameAs social links, and favicon_mmh3 hash</td>
-  <td><pre class="ex"><code>{&quot;domain&quot;: &quot;nytimes.com&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;nytimes.com&quot;}">Copy JSON</button></td>
-</tr><tr data-search="lookup_ip_infra osint &amp; recon sub-millisecond ipv4/ipv6 intelligence: asn, cloud/cdn service &amp; region, db-ip city/country, rpki roa status, peeringdb profile">
-  <td><code>lookup_ip_infra</code><div class="cat">OSINT &amp; Recon</div></td>
-  <td>Sub-millisecond IPv4/IPv6 intelligence: ASN, Cloud/CDN service &amp; region, DB-IP city/country, RPKI ROA status, PeeringDB profile</td>
-  <td><pre class="ex"><code>{&quot;ip&quot;: &quot;1.1.1.1&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;ip&quot;: &quot;1.1.1.1&quot;}">Copy JSON</button></td>
-</tr><tr data-search="list_web_cves cve &amp; appsec list web-relevant cves with aggregate exposure counts across 6.6m+ sites (cisa kev, epss, cvss, high vs advisory os-backport tier)">
-  <td><code>list_web_cves</code><div class="cat">CVE &amp; AppSec</div></td>
-  <td>List web-relevant CVEs with aggregate exposure counts across 6.6M+ sites (CISA KEV, EPSS, CVSS, high vs advisory OS-backport tier)</td>
-  <td><pre class="ex"><code>{&quot;kev_only&quot;: true, &quot;limit&quot;: 10}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;kev_only&quot;: true, &quot;limit&quot;: 10}">Copy JSON</button></td>
-</tr><tr data-search="lookup_cve cve &amp; appsec detailed cve telemetry (version rules, affected site counts, version/country/asn distributions, patch velocity — zero target domain lists)">
-  <td><code>lookup_cve</code><div class="cat">CVE &amp; AppSec</div></td>
-  <td>Detailed CVE telemetry (version rules, affected site counts, version/country/ASN distributions, patch velocity — zero target domain lists)</td>
-  <td><pre class="ex"><code>{&quot;cve_id&quot;: &quot;CVE-2020-11023&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;cve_id&quot;: &quot;CVE-2020-11023&quot;}">Copy JSON</button></td>
-</tr><tr data-search="domain_audit cve &amp; appsec 5-pillar technical, ai-seo (geo) &amp; competitor gap audit (on-page, json-ld, crux/ttfb, /llms.txt, security/spf/dmarc)">
-  <td><code>domain_audit</code><div class="cat">CVE &amp; AppSec</div></td>
-  <td>5-pillar Technical, AI-SEO (GEO) &amp; Competitor Gap audit (On-Page, JSON-LD, CrUX/TTFB, /llms.txt, Security/SPF/DMARC)</td>
-  <td><pre class="ex"><code>{&quot;domain&quot;: &quot;stripe.com&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;stripe.com&quot;}">Copy JSON</button></td>
-</tr><tr data-search="email_exposure cve &amp; appsec live check for harvesting-exposed email addresses on homepage and contact/about pages (returned masked)">
-  <td><code>email_exposure</code><div class="cat">CVE &amp; AppSec</div></td>
-  <td>Live check for harvesting-exposed email addresses on homepage and contact/about pages (returned masked)</td>
-  <td><pre class="ex"><code>{&quot;domain&quot;: &quot;example.com&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;example.com&quot;}">Copy JSON</button></td>
-</tr><tr data-search="get_tech_migrations market intel net gainers, net losers, and from -&gt; to technology switching flows measured across repeat crawls">
-  <td><code>get_tech_migrations</code><div class="cat">Market Intel</div></td>
-  <td>Net gainers, net losers, and From -&gt; To technology switching flows measured across repeat crawls</td>
-  <td><pre class="ex"><code>{&quot;category&quot;: &quot;cms&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;category&quot;: &quot;cms&quot;}">Copy JSON</button></td>
-</tr><tr data-search="get_tech_alternatives market intel competing technologies with distinct-site counts, market share, and platform splits by country and rank tier">
-  <td><code>get_tech_alternatives</code><div class="cat">Market Intel</div></td>
-  <td>Competing technologies with distinct-site counts, market share, and platform splits by country and rank tier</td>
-  <td><pre class="ex"><code>{&quot;tech&quot;: &quot;shopify&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;tech&quot;: &quot;shopify&quot;}">Copy JSON</button></td>
-</tr><tr data-search="get_infra_ecosystems market intel market share and security posture (spf, dmarc, dnssec, hsts, csp) across email providers, dns hosts, and tls cas">
-  <td><code>get_infra_ecosystems</code><div class="cat">Market Intel</div></td>
-  <td>Market share and security posture (SPF, DMARC, DNSSEC, HSTS, CSP) across Email providers, DNS hosts, and TLS CAs</td>
-  <td><pre class="ex"><code>{&quot;kind&quot;: &quot;dns&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;kind&quot;: &quot;dns&quot;}">Copy JSON</button></td>
-</tr><tr data-search="radar_feed market intel recent infrastructure changes, gaining/losing providers, new cisa kev exposure counts, and expiring top-100k tls certs">
-  <td><code>radar_feed</code><div class="cat">Market Intel</div></td>
-  <td>Recent infrastructure changes, gaining/losing providers, new CISA KEV exposure counts, and expiring Top-100K TLS certs</td>
-  <td><pre class="ex"><code>{}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{}">Copy JSON</button></td>
-</tr><tr data-search="list_cohorts market intel list 125+ curated website cohorts (/lists/*) or fetch top ranked domains matching a cohort slug">
-  <td><code>list_cohorts</code><div class="cat">Market Intel</div></td>
-  <td>List 125+ curated website cohorts (/lists/*) or fetch top ranked domains matching a cohort slug</td>
-  <td><pre class="ex"><code>{&quot;slug&quot;: &quot;cookie-consent-cmp-websites&quot;}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{&quot;slug&quot;: &quot;cookie-consent-cmp-websites&quot;}">Copy JSON</button></td>
-</tr><tr data-search="security_compliance_summary market intel aggregate global adoption statistics for spf, dmarc, dnssec, ipv6, security grades (a+..f), and /llms.txt">
-  <td><code>security_compliance_summary</code><div class="cat">Market Intel</div></td>
-  <td>Aggregate global adoption statistics for SPF, DMARC, DNSSEC, IPv6, Security Grades (A+..F), and /llms.txt</td>
-  <td><pre class="ex"><code>{}</code></pre></td>
-  <td><button type="button" class="copy-btn" data-copy="{}">Copy JSON</button></td>
-</tr>
+            <tr data-search="domain_profile rankings domain intel multi-source global ranking 19.5m 9 sources crux radar tranco majestic umbrella open pagerank dns email cdn hosting ssl security grade passive cve llms.txt">
+              <td><code>domain_profile</code><div class="cat">Rankings &amp; Domain Intel</div></td>
+              <td>Multi-source website ranking (19.5M+ domains, 9 sources, 238 countries), DNS/Email/CDN/Hosting, SSL, Security Grade, passive CVE advisories &amp; <code>/llms.txt</code> status</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;cloudflare.com&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;cloudflare.com&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="search_domains rankings domain intel fast prefix lookup across 19.5m ranked global domains">
+              <td><code>search_domains</code><div class="cat">Rankings &amp; Domain Intel</div></td>
+              <td>Fast prefix lookup across 19.5M+ ranked global domains in the Sumlator catalog</td>
+              <td><pre class="ex"><code>{&quot;query&quot;: &quot;cloudflare&quot;, &quot;limit&quot;: 10}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;query&quot;: &quot;cloudflare&quot;, &quot;limit&quot;: 10}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="bulk_rank_lookup rankings domain intel batch lookup global ranks crux buckets open pagerank countries up to 50 domains">
+              <td><code>bulk_rank_lookup</code><div class="cat">Rankings &amp; Domain Intel</div></td>
+              <td>Batch lookup of global ranks, CrUX buckets, Open PageRank, countries, and security grade for up to 50 domains in one call</td>
+              <td><pre class="ex"><code>{&quot;domains&quot;: [&quot;cloudflare.com&quot;, &quot;stripe.com&quot;, &quot;github.com&quot;]}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domains&quot;: [&quot;cloudflare.com&quot;, &quot;stripe.com&quot;, &quot;github.com&quot;]}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="compare_domains rankings competitor side-by-side comparison 2 to 5 domains global rank crux pagerank security grade tech stack cwv header diff">
+              <td><code>compare_domains</code><div class="cat">Rankings &amp; Domain Intel</div></td>
+              <td>Side-by-side comparison of 2–5 domains: global rank, CrUX rank, Open PageRank, security grade, tech stack, CDN/DNS, backlinks, CWV &amp; head-to-head diff</td>
+              <td><pre class="ex"><code>{&quot;domains&quot;: [&quot;cloudflare.com&quot;, &quot;fastly.com&quot;]}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domains&quot;: [&quot;cloudflare.com&quot;, &quot;fastly.com&quot;]}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="domain_alternatives rankings competitor similar websites competitors category market overlap tech stack common crawl co-citations">
+              <td><code>domain_alternatives</code><div class="cat">Rankings &amp; Domain Intel</div></td>
+              <td>Find similar websites and direct competitors based on category, market overlap, technology stack &amp; Common Crawl co-citations</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;stripe.com&quot;, &quot;limit&quot;: 10}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;stripe.com&quot;, &quot;limit&quot;: 10}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="list_expired_domains rankings expired dropped domain candidates tld keyword open pagerank authority">
+              <td><code>list_expired_domains</code><div class="cat">Rankings &amp; Domain Intel</div></td>
+              <td>Browse indexed expired/dropped domain candidates filtered by TLD, keyword, and minimum Open PageRank</td>
+              <td><pre class="ex"><code>{&quot;tld&quot;: &quot;com&quot;, &quot;limit&quot;: 10}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;tld&quot;: &quot;com&quot;, &quot;limit&quot;: 10}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="explore_domains raw search html header body title tech path schema server sec ca hsts csp spf country tld rank 8.9m crawled sites">
+              <td><code>explore_domains</code><div class="cat">Raw Web Stack Search</div></td>
+              <td>Raw web stack search (<code>html:</code>, <code>header:</code>, <code>body:</code>, <code>title:</code>, <code>tech:</code>, <code>path:</code>, <code>schema:</code>, <code>server:</code>, <code>country:</code>, <code>tld:</code>, <code>rank:&lt;=50000</code>) across 8.9M+ crawled sites</td>
+              <td><pre class="ex"><code>{&quot;q&quot;: &quot;html:\&quot;js.stripe.com\&quot; tech:next-js&quot;, &quot;limit&quot;: 10}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;html:\&quot;js.stripe.com\&quot; tech:next-js&quot;, &quot;limit&quot;: 10}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="reverse_stack_lookup raw search osint recon reverse-lookup script src http header path technology snippet 8.9m">
+              <td><code>reverse_stack_lookup</code><div class="cat">Raw Web Stack Search</div></td>
+              <td>Reverse-lookup websites sharing the same <code>&lt;script src&gt;</code>, HTTP header, <code>/path</code>, technology, or raw HTML snippet</td>
+              <td><pre class="ex"><code>{&quot;q&quot;: &quot;js.stripe.com&quot;, &quot;limit&quot;: 15}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;js.stripe.com&quot;, &quot;limit&quot;: 15}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="list_cohorts raw search market intel curated website intelligence cohorts lists llms.txt pricing docs grade a+">
+              <td><code>list_cohorts</code><div class="cat">Raw Web Stack Search</div></td>
+              <td>List 125+ curated website cohorts (<code>/lists/*</code>) or fetch top ranked domains matching a cohort slug</td>
+              <td><pre class="ex"><code>{&quot;slug&quot;: &quot;websites-with-llms-txt&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;slug&quot;: &quot;websites-with-llms-txt&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="backlinks_lookup graph links common crawl 126.1m 1.53b inbound referring domains outbound pagerank csr">
+              <td><code>backlinks_lookup</code><div class="cat">Backlink Graph</div></td>
+              <td>Query Common Crawl 126.1M-domain / 1.53B-edge inbound referring or outbound linked domains sorted by PageRank (&lt;3ms CSR)</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;stripe.com&quot;, &quot;direction&quot;: &quot;inbound&quot;, &quot;limit&quot;: 15}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;stripe.com&quot;, &quot;direction&quot;: &quot;inbound&quot;, &quot;limit&quot;: 15}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="link_intersect graph links common crawl competitor backlinks overlap gap">
+              <td><code>link_intersect</code><div class="cat">Backlink Graph</div></td>
+              <td>Find domains linking to 2–4 competitor domains while optionally excluding domains already linking to a target domain</td>
+              <td><pre class="ex"><code>{&quot;domains&quot;: [&quot;stripe.com&quot;, &quot;adyen.com&quot;], &quot;limit&quot;: 15}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domains&quot;: [&quot;stripe.com&quot;, &quot;adyen.com&quot;], &quot;limit&quot;: 15}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="get_tech_migrations tech stack market intel net gainers losers from to switching flows repeat crawls">
+              <td><code>get_tech_migrations</code><div class="cat">Tech Stack &amp; Market Intel</div></td>
+              <td>Net gainers, net losers, and From → To technology switching flows measured across repeat crawls</td>
+              <td><pre class="ex"><code>{&quot;category&quot;: &quot;cdn&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;category&quot;: &quot;cdn&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="get_tech_alternatives tech stack market intel competing technologies market share platform splits country rank tier">
+              <td><code>get_tech_alternatives</code><div class="cat">Tech Stack &amp; Market Intel</div></td>
+              <td>Competing technologies with distinct-site counts, market share, and platform splits by country and rank tier</td>
+              <td><pre class="ex"><code>{&quot;tech&quot;: &quot;shopify&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;tech&quot;: &quot;shopify&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="get_infra_ecosystems tech stack market intel email providers dns hosts tls certificate authorities spf dmarc dnssec hsts">
+              <td><code>get_infra_ecosystems</code><div class="cat">Tech Stack &amp; Market Intel</div></td>
+              <td>Market share and security posture (SPF, DMARC, DNSSEC, HSTS) across email providers, DNS hosts, and TLS CAs</td>
+              <td><pre class="ex"><code>{&quot;kind&quot;: &quot;dns&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;kind&quot;: &quot;dns&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="radar_feed tech stack market intel recent infrastructure changes providers cisa kev expiring tls certificates">
+              <td><code>radar_feed</code><div class="cat">Tech Stack &amp; Market Intel</div></td>
+              <td>Recent infrastructure changes, gaining/losing providers, newly added CISA KEV exposure counts &amp; expiring Top-100K TLS certs</td>
+              <td><pre class="ex"><code>{}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="get_open_dataset open data cc by 4.0 datasets snapshots rankings crux tech market share ai economy dns spf txt">
+              <td><code>get_open_dataset</code><div class="cat">Open Data (CC BY 4.0)</div></td>
+              <td>Read CC BY 4.0 Sumlator open dataset snapshots directly from memory (rankings, CrUX, tech share, AI economy, DNS/SPF/TXT)</td>
+              <td><pre class="ex"><code>{&quot;name&quot;: &quot;ai-economy-index&quot;, &quot;limit&quot;: 20}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;name&quot;: &quot;ai-economy-index&quot;, &quot;limit&quot;: 20}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="reverse_ip_lookup osint recon reverse ip /24 subnet neighbor dns records asn ownership ssrf-protected">
+              <td><code>reverse_ip_lookup</code><div class="cat">OSINT &amp; Infra Recon</div></td>
+              <td>Reverse IP and /24 subnet neighbor lookup across indexed DNS records, hosting density tiers &amp; ASN ownership (SSRF-protected)</td>
+              <td><pre class="ex"><code>{&quot;q&quot;: &quot;1.1.1.1&quot;, &quot;subnet&quot;: true}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;1.1.1.1&quot;, &quot;subnet&quot;: true}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="trace_infra_footprint osint recon multi-hop infrastructure pivot domain subdomain ip subnet custom ns super-node guard">
+              <td><code>trace_infra_footprint</code><div class="cat">OSINT &amp; Infra Recon</div></td>
+              <td>Multi-hop infrastructure pivot (Domain ↔ Subdomain ↔ IP ↔ /24 Subnet ↔ Custom NS) with automatic CDN/Shared Super-Node Guard</td>
+              <td><pre class="ex"><code>{&quot;q&quot;: &quot;example.com&quot;, &quot;depth&quot;: 2}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;q&quot;: &quot;example.com&quot;, &quot;depth&quot;: 2}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="lookup_brand_network osint recon reverse brand ownership adsense ca-pub gtm ga4 meta pixel ads.txt sameas favicon">
+              <td><code>lookup_brand_network</code><div class="cat">OSINT &amp; Infra Recon</div></td>
+              <td>Find websites sharing public ownership identifiers (AdSense, GTM/GA4, Meta Pixel, <code>ads.txt</code> sellers, <code>sameAs</code>, favicon hash)</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;nytimes.com&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;nytimes.com&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="lookup_ip_infra osint recon ipv4 ipv6 intelligence asn cloud cdn region db-ip rpki bgp roa peeringdb">
+              <td><code>lookup_ip_infra</code><div class="cat">OSINT &amp; Infra Recon</div></td>
+              <td>Sub-millisecond IPv4/IPv6 intelligence: ASN, Cloud/CDN region, DB-IP geolocation, RPKI ROA validation &amp; PeeringDB profile</td>
+              <td><pre class="ex"><code>{&quot;ip&quot;: &quot;1.1.1.1&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;ip&quot;: &quot;1.1.1.1&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="subdomains_lookup osint recon indexed ranked subdomains certificate transparency ct dns recon">
+              <td><code>subdomains_lookup</code><div class="cat">OSINT &amp; Infra Recon</div></td>
+              <td>Discover indexed ranked subdomains for a domain immediately, with optional live Certificate Transparency &amp; DNS recon</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;cloudflare.com&quot;, &quot;limit&quot;: 20}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;cloudflare.com&quot;, &quot;limit&quot;: 20}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="live_security_check security ai-readiness real-time probes tls ssl http security headers redirects dns spf dmarc dnssec robots.txt llms.txt">
+              <td><code>live_security_check</code><div class="cat">Security &amp; AI-Readiness</div></td>
+              <td>SSRF-safe real-time probes: TLS/SSL cert, HTTP security headers, DNS/SPF/DMARC/DNSSEC &amp; <code>robots.txt</code> / <code>/llms.txt</code> AI-readiness</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;sumlator.com&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;sumlator.com&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="domain_audit security ai-readiness geo 5-pillar technical ai-seo competitor gap on-page json-ld crux ttfb llms.txt spf dmarc">
+              <td><code>domain_audit</code><div class="cat">Security &amp; AI-Readiness</div></td>
+              <td>5-pillar Technical, AI-SEO (GEO) &amp; Competitor Gap audit (On-Page, JSON-LD, CrUX/TTFB, <code>/llms.txt</code>, Security/SPF/DMARC)</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;stripe.com&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;stripe.com&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="brand_safety_check security trust score domain age dns blocklist lookalike radar signals">
+              <td><code>brand_safety_check</code><div class="cat">Security &amp; AI-Readiness</div></td>
+              <td>Evaluate domain trustworthiness with a 5-pillar trust score, domain age, optional DNS blocklist check &amp; lookalike signals</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;cloudflare.com&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;cloudflare.com&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="security_compliance_summary security ai-readiness aggregate global adoption statistics spf dmarc dnssec ipv6 security grades llms.txt">
+              <td><code>security_compliance_summary</code><div class="cat">Security &amp; AI-Readiness</div></td>
+              <td>Aggregate global adoption statistics for SPF, DMARC, DNSSEC, IPv6, Security Grades (<code>A+..F</code>) &amp; <code>/llms.txt</code></td>
+              <td><pre class="ex"><code>{}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="list_web_cves cve appsec web-relevant cves aggregate exposure counts cisa kev epss cvss advisory os-backport">
+              <td><code>list_web_cves</code><div class="cat">CVE &amp; AppSec</div></td>
+              <td>List web-relevant CVEs with aggregate exposure counts across 8.9M+ sites (CISA KEV, EPSS, CVSS — zero target domain lists)</td>
+              <td><pre class="ex"><code>{&quot;kev_only&quot;: true, &quot;limit&quot;: 10}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;kev_only&quot;: true, &quot;limit&quot;: 10}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="lookup_cve cve appsec single cve telemetry version rules affected counts country asn patch velocity">
+              <td><code>lookup_cve</code><div class="cat">CVE &amp; AppSec</div></td>
+              <td>Detailed CVE telemetry (version rules, affected site counts, version/country/ASN breakdowns, patch velocity — zero target lists)</td>
+              <td><pre class="ex"><code>{&quot;cve_id&quot;: &quot;CVE-2020-11023&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;cve_id&quot;: &quot;CVE-2020-11023&quot;}">Copy JSON</button></td>
+            </tr>
+            <tr data-search="email_exposure security appsec harvesting-exposed email addresses homepage contact about masked">
+              <td><code>email_exposure</code><div class="cat">Security &amp; AI-Readiness</div></td>
+              <td>Live check for harvesting-exposed email addresses on homepage and contact/about pages (always returned masked)</td>
+              <td><pre class="ex"><code>{&quot;domain&quot;: &quot;example.com&quot;}</code></pre></td>
+              <td><button type="button" class="copy-btn" data-copy="{&quot;domain&quot;: &quot;example.com&quot;}">Copy JSON</button></td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section id="ecosystem">
-      <h2>Companion Open-Source Tools &amp; Datasets</h2>
+      <h2>Official SDKs, Browser Extensions, Interactive Spaces &amp; Open Data</h2>
       <div class="links-grid">
         <div>
-          <strong>Sumlator Developer Suite</strong>
+          <strong>Official Multi-Language SDKs &amp; CLI</strong>
           <ul>
-            <li><a href="https://github.com/sumlator/sumlator-mcp">sumlator/sumlator-mcp</a> — Official MCP Server (MIT, Dockerfile + server.json)</li>
-            <li><a href="https://sumlator.github.io/sumlator-cli/">CLI Reference</a> (<a href="https://github.com/sumlator/sumlator-cli">GitHub</a>) — Zero-dependency CLI (<code>npx -y sumlator-cli</code>)</li>
-            <li><a href="https://sumlator.github.io/sumlator-security-audit/">GitHub Action Docs</a> (<a href="https://github.com/sumlator/sumlator-security-audit">GitHub</a>) — CI/CD HTTP security, TLS, SPF &amp; DMARC GitHub Action</li>
-            <li><a href="https://sumlator.github.io/sumlator-sheets/">Google Sheets Formulas</a> (<a href="https://github.com/sumlator/sumlator-sheets">GitHub</a>) — Free Google Sheets Apps Script formulas</li>
+            <li><a href="https://pypi.org/project/sumlator/">Python SDK (PyPI)</a> — <code>pip install sumlator</code> (<a href="https://github.com/sumlator/sumlator-python">GitHub</a>)</li>
+            <li><a href="https://www.npmjs.com/package/sumlator-sdk">TypeScript / JS SDK (npm)</a> — <code>npm install sumlator-sdk</code> (<a href="https://github.com/sumlator/sumlator-sdk">GitHub</a>)</li>
+            <li><a href="https://pkg.go.dev/github.com/sumlator/sumlator-go">Go 1.22+ SDK (pkg.go.dev)</a> — <code>go get github.com/sumlator/sumlator-go@v1.0.0</code></li>
+            <li><a href="https://packagist.org/packages/sumlator/sumlator">PHP 8.1+ SDK (Packagist)</a> — <code>composer require sumlator/sumlator</code></li>
+            <li><a href="https://github.com/sumlator/sumlator-deno">Deno / JSR SDK (<code>@sumlator/sdk</code>)</a> · <a href="https://github.com/sumlator/sumlator-rs">Rust SDK</a> · <a href="https://github.com/sumlator/sumlator-ruby">Ruby Gem</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-cli/">Zero-Dep CLI v2.1.0</a> — <code>npx -y sumlator-cli</code> · <a href="https://github.com/sumlator/homebrew-tap">Homebrew</a> · <a href="https://github.com/sumlator/scoop-bucket">Scoop</a></li>
           </ul>
         </div>
         <div>
-          <strong>Open Data &amp; Live Discovery</strong>
+          <strong>IDE, Workflow, Browser &amp; CI Integrations</strong>
           <ul>
-            <li><a href="https://sumlator.github.io/sumlator-open-datasets/">Open Datasets Portal (GitHub Pages, CC BY 4.0)</a></li>
-            <li><a href="https://sumlator.github.io/sumlator-duckdb-cookbook/">DuckDB SQL Cookbook Portal (18 Live httpfs Parquet Queries)</a></li>
-            <li><a href="https://sumlator.com/explorer">Raw Web Stack Search Engine (sumlator.com/explorer)</a></li>
-            <li><a href="https://sumlator.com/reports">SHA-256 Verified Empirical Studies</a></li>
-            <li><a href="https://sumlator.com/.well-known/mcp/server-card.json">MCP Server Card (/.well-known/mcp/server-card.json)</a></li>
-            <li><a href="https://sumlator.com/llms.txt">llms.txt Machine Guide</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl">Chrome Web Store Extension</a> &amp; <a href="https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago">Microsoft Edge Add-ons</a></li>
+            <li><a href="https://www.npmjs.com/package/n8n-nodes-sumlator">n8n Community Node (<code>n8n-nodes-sumlator</code>)</a> &amp; <a href="https://github.com/sumlator/sumlator-b2b-playbooks">Clay / Make / Airtable / Zapier Playbooks</a></li>
+            <li><a href="https://github.com/sumlator/sumlator-jupyter-magic">Jupyter <code>%sumlator</code> Cell Magic</a> · <a href="https://github.com/sumlator/sumlator-streamlit-app">Streamlit App</a> · <a href="https://github.com/sumlator/sumlator-obsidian">Obsidian Plugin</a> · <a href="https://github.com/sumlator/sumlator-grafana-dashboards">Grafana Dashboards</a></li>
+            <li><a href="https://github.com/sumlator/sumlator-vscode">VS Code / Cursor Extension</a> · <a href="https://github.com/sumlator/sumlator-raycast">Raycast Extension</a> · <a href="https://github.com/sumlator/sumlator-agent-skills">Agent Skills</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-security-audit/">Security Audit GitHub Action (<code>@v2</code>)</a> &amp; <a href="https://github.com/sumlator/sumlator-ai-readiness-action">AI-Readiness Action (<code>@v1</code>)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Interactive Spaces, 36 Datasets &amp; Citation</strong>
+          <ul>
+            <li><strong>CERN Zenodo DOI:</strong> <a href="https://doi.org/10.5281/zenodo.25889302"><code>10.5281/zenodo.25889302</code></a> (CC BY 4.0 Open Web Archive)</li>
+            <li><a href="https://huggingface.co/spaces/sumlator/website-rankings-explorer">HF Space: Multi-Source Website Rankings Explorer</a></li>
+            <li><a href="https://huggingface.co/spaces/sumlator/web-stack-analyzer">HF Space: Web Stack &amp; Security Analyzer</a></li>
+            <li><a href="https://huggingface.co/sumlator">Hugging Face Hub (36 Datasets / 24 Repos)</a> · <a href="https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12">Kaggle (24 Datasets + 10 Public Notebooks)</a></li>
+            <li><a href="https://sumlator.github.io/sumlator-duckdb-cookbook/">DuckDB SQL Cookbook</a> · <a href="https://sumlator.com/llms.txt">sumlator.com/llms.txt</a> · <a href="https://sumlator.com/api/v1/openapi.json">OpenAPI 3.1 Spec</a></li>
           </ul>
         </div>
       </div>
     </section>
 
     <footer>
-      <span>MIT Licensed · Read-only zero-auth tools · Strict anti-weaponization (aggregate CVE telemetry only, zero target domain lists).</span>
-      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/sumlator">github.com/sumlator</a></span>
+      <span>MIT Licensed · 28 Read-only zero-auth tools · Strict anti-weaponization (aggregate CVE telemetry only, zero target domain lists).</span>
+      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/sumlator">github.com/sumlator</a> · DOI <a href="https://doi.org/10.5281/zenodo.25889302">10.5281/zenodo.25889302</a></span>
     </footer>
   </div>
   <script>
