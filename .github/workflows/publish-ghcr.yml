@@ -23,22 +23,47 @@ jobs:
           ver="$(jq -r '.version' package.json)"
           echo "version=${ver}" >> "$GITHUB_OUTPUT"
 
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Smoke-test local linux/amd64 container
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: ghcr.io/sumlator/sumlator-mcp:smoke
+
+      - name: Verify non-root user and CLI entrypoint
+        run: |
+          set -euo pipefail
+          docker run --rm --entrypoint id ghcr.io/sumlator/sumlator-mcp:smoke | grep -q 'uid=1000(node)'
+          docker run --rm ghcr.io/sumlator/sumlator-mcp:smoke --help
+
       - name: Log in to GitHub Container Registry
-        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and smoke-test Docker image
-        run: |
-          set -euo pipefail
-          IMAGE="ghcr.io/sumlator/sumlator-mcp"
-          VER="${{ steps.meta.outputs.version }}"
-          docker build --label "io.modelcontextprotocol.server.name=io.github.sumlator/sumlator-mcp" --label "org.opencontainers.image.source=https://github.com/sumlator/sumlator-mcp" --label "org.opencontainers.image.url=https://sumlator.com/developers" --label "org.opencontainers.image.description=Official zero-auth MCP server for Sumlator (20 read-only web stack, OSINT & CVE tools)" --label "org.opencontainers.image.licenses=MIT" --label "org.opencontainers.image.version=${VER}" -t "${IMAGE}:${VER}" -t "${IMAGE}:latest" .
-          docker run --rm "${IMAGE}:latest" --help
-
-      - name: Push tags to GHCR
-        run: |
-          set -euo pipefail
-          IMAGE="ghcr.io/sumlator/sumlator-mcp"
-          VER="${{ steps.meta.outputs.version }}"
-          for tag in "${VER}" "latest"; do
-            docker push "${IMAGE}:${tag}" || (sleep 5 && docker push "${IMAGE}:${tag}")
-          done
+      - name: Build and push multi-arch images (linux/amd64, linux/arm64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/sumlator/sumlator-mcp:${{ steps.meta.outputs.version }}
+            ghcr.io/sumlator/sumlator-mcp:latest
+          labels: |
+            org.opencontainers.image.title=Sumlator MCP Server
+            org.opencontainers.image.source=https://github.com/sumlator/sumlator-mcp
+            org.opencontainers.image.url=https://sumlator.com/developers
+            org.opencontainers.image.description=Official zero-auth Sumlator MCP Server (28 tools + 7 resources + 6 prompts) — Multi-Source Website Rankings (19.5M+ domains / 9 sources), Raw Web Stack Search (8.9M+ sites), Tech Stack & Infrastructure, Backlinks, and Security/OSINT/CVE Intelligence.
+            org.opencontainers.image.licenses=MIT
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            io.modelcontextprotocol.server.name=io.github.sumlator/sumlator-mcp
