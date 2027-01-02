@@ -1,24 +1,37 @@
-# Sumlator Official MCP Server (v2.0.0)
+# Sumlator Official MCP Server (v2.1.0)
 
-> 20 zero-auth read-only Model Context Protocol (MCP) tools for raw HTML/header web stack search (7.2M+ crawled sites), 126.1M Common Crawl backlinks, 19.5M+ multi-source domain rankings, DNS/SSL/security posture, and aggregate web CVE telemetry.
+> 28 zero-auth read-only Model Context Protocol (MCP) tools + 7 Resources + 6 Prompts uniting Sumlator's 4 pillars: (1) Multi-Source Website Rankings (19.5M+ domains, 9 independent public sources, 238 countries), (2) Raw Web Stack Search Engine (8.9M+ deep-crawled sites & 126.1M Common Crawl backlinks), (3) Tech Stack & Infrastructure Intelligence (9,200+ signatures, DNS/CDN/Email/ASN/Migrations), and (4) Security, OSINT & AI-Readiness Audits (SSL/Headers/SPF/DMARC/Web CVEs/`/llms.txt`).
 
-## Quick Connect
+## Quick Connect (Zero Auth)
 - Remote Streamable HTTP: https://sumlator.com/mcp
+- Claude Code CLI: `claude mcp add --transport http sumlator https://sumlator.com/mcp`
 - npm STDIO Bridge: `npx -y sumlator-mcp` (https://www.npmjs.com/package/sumlator-mcp)
-- GHCR Container: `docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.0.0`
+- Public Multi-Arch GHCR Container: `docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.1.0`
+- Official MCP Registry (`v2.1.0`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest
+- Cursor Directory (1-Click MCP): https://grok-build.directory/plugins/sumlator
 - Glama Directory: https://glama.ai/mcp/servers/sumlator/sumlator-mcp
 - GitHub Repository: https://github.com/sumlator/sumlator-mcp
 
-## Canonical Platform & Discovery
+## Official SDKs, Extensions & Interactive Spaces
+- Python SDK (PyPI): `pip install sumlator` (https://pypi.org/project/sumlator/)
+- TypeScript/JS SDK (npm): `npm install sumlator-sdk` (https://www.npmjs.com/package/sumlator-sdk)
+- Go 1.22+ SDK (pkg.go.dev): https://pkg.go.dev/github.com/sumlator/sumlator-go
+- PHP 8.1+ SDK (Packagist): https://packagist.org/packages/sumlator/sumlator
+- Deno / JSR SDK: https://github.com/sumlator/sumlator-deno
+- Jupyter Cell Magic: https://github.com/sumlator/sumlator-jupyter-magic
+- n8n Community Node: https://www.npmjs.com/package/n8n-nodes-sumlator
+- Chrome Web Store: https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl
+- Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago
+- Hugging Face Spaces: https://huggingface.co/spaces/sumlator/website-rankings-explorer · https://huggingface.co/spaces/sumlator/web-stack-analyzer
+
+## Canonical Platform & Open Data (36 CC BY 4.0 Datasets · 10 Public Kaggle Notebooks)
+- Multi-Source Website Rankings: https://sumlator.com/top
 - Primary Machine Guide: https://sumlator.com/llms.txt
 - OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
-- ARD 1.0 AI Catalog: https://sumlator.com/.well-known/ai-catalog.json
 - MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
-- Official MCP Registry (`v2.1.0`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest
-- Live Raw Web Search Explorer: https://sumlator.com/explorer
-- Open Datasets Portal (20 CC BY 4.0 Parquet Sets): https://sumlator.com/datasets
-- Hugging Face Hub (8 Public CC BY 4.0 Repos): https://huggingface.co/sumlator
-- Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
+- CERN Zenodo DOI: https://doi.org/10.5281/zenodo.25889302
+- Hugging Face Hub (24 Public CC BY 4.0 Repos / 36 Datasets): https://huggingface.co/sumlator
+- Kaggle Hub (24 Datasets + 10 Public Notebooks): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
 ## All 6 Sumlator GitHub Pages Portals
 - https://sumlator.github.io/sumlator-mcp/
