@@ -1,6 +1,6 @@
 # Sumlator Official MCP Server (v2.1.0)
 
-> 28 zero-auth read-only Model Context Protocol (MCP) tools + 7 Resources + 6 Prompts uniting Sumlator's 4 pillars: (1) Multi-Source Website Rankings (19.5M+ domains, 9 independent public sources, 238 countries), (2) Raw Web Stack Search Engine (8.9M+ deep-crawled sites & 126.1M Common Crawl backlinks), (3) Tech Stack & Infrastructure Intelligence (9,200+ signatures, DNS/CDN/Email/ASN/Migrations), and (4) Security, OSINT & AI-Readiness Audits (SSL/Headers/SPF/DMARC/Web CVEs/`/llms.txt`).
+> Global Website Rankings & Live Web Stack Search. 28 zero-auth read-only Model Context Protocol (MCP) tools + 7 Resources + 6 Prompts uniting Sumlator's 4 pillars: (1) Multi-Source Website Rankings (19.5M+ domains, 9 independent public sources, 238 countries), (2) Raw Web Stack Search Engine (9.0M+ deep-crawled sites & 126.1M Common Crawl backlinks), (3) Tech Stack & Infrastructure Intelligence (50,000+ signatures, DNS/CDN/Email/ASN/Migrations), and (4) Security, OSINT & AI-Readiness Audits (SSL/Headers/SPF/DMARC/Web CVEs/`/llms.txt`).
 
 ## Quick Connect (Zero Auth)
 - Remote Streamable HTTP: https://sumlator.com/mcp
@@ -22,14 +22,14 @@
 - n8n Community Node: https://www.npmjs.com/package/n8n-nodes-sumlator
 - Chrome Web Store: https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl
 - Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago
-- Hugging Face Spaces: https://huggingface.co/spaces/sumlator/website-rankings-explorer · https://huggingface.co/spaces/sumlator/web-stack-analyzer
+- Hugging Face Spaces: https://huggingface.co/spaces/sumlator/website-rankings-explorer · https://huggingface.co/spaces/sumlator/web-stack-analyzer · https://huggingface.co/spaces/sumlator/ai-readiness-and-security-audit
 
 ## Canonical Platform & Open Data (36 CC BY 4.0 Datasets · 10 Public Kaggle Notebooks)
 - Multi-Source Website Rankings: https://sumlator.com/top
 - Primary Machine Guide: https://sumlator.com/llms.txt
 - OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
 - MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
-- CERN Zenodo DOI: https://doi.org/10.5281/zenodo.25889302
+- CERN Zenodo DOI: https://doi.org/10.5281/zenodo.25889301
 - Hugging Face Hub (24 Public CC BY 4.0 Repos / 36 Datasets): https://huggingface.co/sumlator
 - Kaggle Hub (24 Datasets + 10 Public Notebooks): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
