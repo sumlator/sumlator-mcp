@@ -149,6 +149,7 @@ test('packages/mcp-server README documents all 28 tools, Resources & Prompts wit
   assert.doesNotMatch(readme, /\b20 zero-auth\b/i);
 
   // Required preserved badges, screenshot, portal link, and 5-second connect command
+  assert.doesNotMatch(readme, /tqpqpqp|quyphap/i, 'README must not leak legacy personal handles');
   assert.match(readme, /glama\.ai\/mcp\/servers\/sumlator\/sumlator-mcp\/badges\/score\.svg/);
   assert.match(readme, /https:\/\/sumlator\.github\.io\/sumlator-mcp\//);
   assert.match(readme, /claude mcp add --transport http sumlator https:\/\/sumlator\.com\/mcp/);

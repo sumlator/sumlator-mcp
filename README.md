@@ -1,40 +1,26 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
-[![npm](https://img.shields.io/npm/v/sumlator-mcp?color=09090b)](https://www.npmjs.com/package/sumlator-mcp) [![Glama](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25889302.svg)](https://doi.org/10.5281/zenodo.25889302) · [Chrome Web Store](https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl) · [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago) · [Live Portal](https://sumlator.github.io/sumlator-mcp/)
+[![sumlator/sumlator-mcp MCP server](https://glama.ai/mcp/servers/sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sumlator/sumlator-mcp)
 
-**100% Free, Zero-Auth Open Web Intelligence MCP (`28` tools · `7` resources · `6` prompts)** backed by **[Sumlator](https://sumlator.com)**: **(1) Multi-Source Website Rankings** (`19.5M+` domains · `9` independent sources · `238` countries), **(2) Raw Web Stack Search** (`8.9M+` crawled sites · `126.1M` archive & `1.53B` backlinks), **(3) Tech Stack & Infrastructure** (`9,200+` / `49K` signatures), and **(4) Live Security, OSINT & AI-Readiness** (`SSL` · `Headers A+..F` · `SPF/DMARC` · `Web CVEs` · `/llms.txt`).
+> Live docs & setup portal: https://sumlator.github.io/sumlator-mcp/
+
+> **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed stdio bridge + free public Streamable HTTP endpoint (`https://sumlator.com/mcp`) backed by [sumlator.com](https://sumlator.com).
 
 ```bash
-# Connect in 5 seconds (zero API key — Claude Code, Cursor, Windsurf, VS Code, Cline, Gemini)
+# Connect in 5 seconds (zero API key, Streamable HTTP — works in Claude Code, Cursor, Windsurf, VS Code, Gemini CLI)
 claude mcp add --transport http sumlator https://sumlator.com/mcp
-```
-
-```json
-// Example live response from `domain_profile("cloudflare.com")` (zero auth):
-{
-  "domain": "cloudflare.com",
-  "global_rank": 34,
-  "pagerank": 9.78,
-  "total_countries": 211,
-  "sources": { "tranco_rank": 2, "opr_rank": 11, "umbrella_rank": 84, "majestic_rank": 145, "cf_radar_rank": 200, "crux_rank": 5000 },
-  "tech": { "security_grade": "A+", "dns_provider": "Cloudflare", "email_provider": "Cloudflare Email Security", "has_spf": true, "has_dmarc": true }
-}
 ```
 
 ![Sumlator MCP and Developer Portal](docs/screenshot-mcp.png)
 
-Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to **[Sumlator](https://sumlator.com)** — the 100% free, zero-auth Open Web Intelligence platform uniting 4 pillars:
+Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemini** directly to [Sumlator](https://sumlator.com) — an open raw web stack search, backlinks, infrastructure, and domain intelligence engine.
 
-1. **Multi-Source Website Rankings (`19.5M+` domains · `9` independent sources · `238` countries):** Chrome CrUX, Cloudflare Radar, Tranco, Majestic, Cisco Umbrella, Open PageRank, Common Crawl, Host.io, and BuiltWith (plus `7.8M+` ranked subdomains).
-2. **Raw Web Stack Search Engine (`8.9M+` deep-crawled sites · `126.1M` archive & `1.53B` backlink edges):** Query raw HTML, scripts, HTTP headers, and paths with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` plus sub-3ms Common Crawl backlinks & Link Intersect.
-3. **Tech Stack & Infrastructure Intelligence (`9,200+` / `49K` signatures):** Automated detection across frameworks, CMS, e-commerce, CDNs, cloud/ASN hosting, DNS/MX providers, SaaS TXT verifications (`7.7M+` domains), and live stack migrations.
-4. **Security, OSINT & AI-Readiness (`SSL` · `Headers` · `SPF/DMARC` · `1,487` Web CVEs · `/llms.txt`):** All **28 read-only MCP tools**, **7 live Resources (`sumlator://`)**, and **6 Practitioner Prompts** (MCP 2025-03-26) work immediately over Streamable HTTP (`https://sumlator.com/mcp`) or zero-dep Node.js 18+ STDIO (`npx -y sumlator-mcp`) with zero API keys.
-
-### Try Online & Quality Inspection (Glama)
-
-[![sumlator/sumlator-mcp MCP server](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp)
-
-Inspect tools, view the live quality score, and test `sumlator/sumlator-mcp` online before installing on [Glama MCP Directory](https://glama.ai/mcp/servers/@sumlator/sumlator-mcp).
+- **Zero API Key Required** — all **28 read-only tools**, plus **MCP Resources** (`sumlator://`) and **6 Practitioner Prompts** (MCP 2025-03-26) work immediately out of the box
+- **7.2M+ Deep-Crawled Websites** (ZSTD raw HTML, scripts, HTTP headers, paths) with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` operators
+- **19.5M+ Multi-Source Ranked Catalog** (Chrome UX Report, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **7.8M+ Subdomains**
+- **126.1M Domain Archive & Backlinks Graph** (inbound referring domains, outbound links, and multi-competitor link intersection ordered by PageRank)
+- **9,200+ Technology Signatures** & **1,487 Tracked Web CVEs** (CISA KEV, FIRST EPSS, CVSS, aggregate exposure telemetry — anti-weaponization compliant)
+- **Zero Dependencies** — connect via Streamable HTTP (`https://sumlator.com/mcp`) or the Node.js 18+ STDIO bridge (`sumlator-mcp` v2.1.0)
 
 ---
 
@@ -74,31 +60,7 @@ Requires **Node.js 18+** (zero npm runtime dependencies):
 }
 ```
 
-*(You can also run directly from GitHub with `["-y", "github:sumlator/sumlator-mcp"]`.)*
-
-### Option C — Official Multi-Arch Docker Container (GHCR Public, `linux/amd64` & `linux/arm64`)
-
-[![GHCR sumlator-mcp](https://img.shields.io/badge/GHCR-ghcr.io%2Fsumlator%2Fsumlator--mcp%3A2.1.0-09090b?style=flat&logo=docker)](https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp) [![Cursor Directory 1-Click MCP](https://img.shields.io/badge/Cursor_Directory-1--Click_MCP-09090b?style=flat)](https://grok-build.directory/plugins/sumlator)
-
-Run the non-root Node 22 Alpine container (`USER node`, zero API keys):
-
-```bash
-docker run -i --rm ghcr.io/sumlator/sumlator-mcp:2.1.0
-```
-
-```json
-{
-  "mcpServers": {
-    "sumlator": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/sumlator/sumlator-mcp:2.1.0"]
-    }
-  }
-}
-```
-
-- **1-Click Cursor Install:** [https://grok-build.directory/plugins/sumlator](https://grok-build.directory/plugins/sumlator)
-- **Public GHCR Package:** [https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp](https://github.com/sumlator/sumlator-mcp/pkgs/container/sumlator-mcp)
+*(Install or run directly via npm: `npx -y sumlator-mcp`.)*
 
 ---
 
@@ -200,16 +162,3 @@ Customize cards at https://sumlator.com/badge
 ## License
 
 MIT
----
-
-## Sumlator 4-Pillar Open Ecosystem (`sumlator.com` — 100% Free, Zero Auth)
-
-Sumlator unites **Multi-Source Website Rankings (`19.5M+` domains · `9` independent sources · `238` countries)**, **Raw Web Stack Search (`8.9M+` deep-crawled sites & `126.1M` backlinks)**, **Tech Stack & Infrastructure Intelligence (`9,200+` signatures)**, and **Live Security / OSINT / AI-Readiness (`SSL`, `Headers`, `SPF/DMARC`, `Web CVEs`, `/llms.txt`)**:
-
-| Channel | Official Link / Quick Install |
-|---|---|
-| **Multi-Source Website Rankings & Explorer** | [Top Websites (19.5M+ / 9 Sources)](https://sumlator.com/top) · [Raw Stack Explorer](https://sumlator.com/explorer) · [OpenAPI 3.1 Docs](https://sumlator.com/developers) |
-| **Browser Extensions (Official Stores)** | [Chrome Web Store](https://chromewebstore.google.com/detail/sumlator-%E2%80%94-web-stack-seo/ebmliplkmomomfbgbibhpoockalhnknl) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/sumlator-%E2%80%94-web-stack-seo/pccalmcbdefodgbcmngbmkabijlokago) |
-| **Official SDKs & Packages** | **PyPI:** [`pip install sumlator`](https://pypi.org/project/sumlator/) · **Go:** [`pkg.go.dev/github.com/sumlator/sumlator-go`](https://pkg.go.dev/github.com/sumlator/sumlator-go@v1.0.0) · **TS/Edge:** [`npm sumlator-sdk`](https://www.npmjs.com/package/sumlator-sdk) · **n8n:** [`npm n8n-nodes-sumlator`](https://www.npmjs.com/package/n8n-nodes-sumlator) · **CLI:** [`npx sumlator-cli`](https://www.npmjs.com/package/sumlator-cli) · **MCP:** [`sumlator-mcp`](https://www.npmjs.com/package/sumlator-mcp) |
-| **IDE & Agent Tooling** | [VS Code / Cursor Extension](https://github.com/sumlator/sumlator-vscode) · [Raycast Extension](https://github.com/sumlator/sumlator-raycast) · [Agent Skills (`skills.sh`)](https://github.com/sumlator/sumlator-agent-skills) · [AI Agent Starters](https://github.com/sumlator/sumlator-ai-agent-examples) |
-| **4 Public Kaggle Notebooks (CC BY 4.0)** | [AI Economy & `/llms.txt`](https://www.kaggle.com/code/sumlator/ai-economy-llms-txt-adoption-3m) · [Email & DNS Centralization](https://www.kaggle.com/code/sumlator/email-dns-infrastructure-centralization-7m) · [Web CVE & Hosting ASN](https://www.kaggle.com/code/sumlator/web-cve-hosting-asn-security-posture) · [B2B SaaS DNS TXT](https://www.kaggle.com/code/sumlator/b2b-saas-dns-txt-verification-share-7m) |
