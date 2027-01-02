@@ -2,6 +2,8 @@
 
 [![sumlator/sumlator-mcp MCP server](https://glama.ai/mcp/servers/sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sumlator/sumlator-mcp)
 
+
+> **Global Website Rankings & Live Web Stack Search.** — `19.5M+` ranked domains (`9` sources · `238` countries), `9.0M+` deep-crawled sites, `50,000+` tracked technologies & zero-auth live security/AI-readiness ([Zenodo Concept DOI `10.5281/zenodo.25889301`](https://doi.org/10.5281/zenodo.25889301)).
 > Live docs & setup portal: https://sumlator.github.io/sumlator-mcp/
 
 > **100% Free & Open:** Zero API keys, zero paywalls, zero commercial tiers — MIT-licensed stdio bridge + free public Streamable HTTP endpoint (`https://sumlator.com/mcp`) backed by [sumlator.com](https://sumlator.com).
@@ -19,7 +21,7 @@ Connect **Claude Code, Claude Desktop, Cursor, Windsurf, VS Code, Cline, or Gemi
 - **7.2M+ Deep-Crawled Websites** (ZSTD raw HTML, scripts, HTTP headers, paths) with `html:`, `header:`, `body:`, `path:`, `tech:`, `schema:`, `tracker:`, `changed:`, `eol:`, `sec:` operators
 - **19.5M+ Multi-Source Ranked Catalog** (Chrome UX Report, Tranco, Majestic, Cisco Umbrella, Open PageRank) and **7.8M+ Subdomains**
 - **126.1M Domain Archive & Backlinks Graph** (inbound referring domains, outbound links, and multi-competitor link intersection ordered by PageRank)
-- **9,200+ Technology Signatures** & **1,487 Tracked Web CVEs** (CISA KEV, FIRST EPSS, CVSS, aggregate exposure telemetry — anti-weaponization compliant)
+- **50,000+ Technology Signatures** & **1,487 Tracked Web CVEs** (CISA KEV, FIRST EPSS, CVSS, aggregate exposure telemetry — anti-weaponization compliant)
 - **Zero Dependencies** — connect via Streamable HTTP (`https://sumlator.com/mcp`) or the Node.js 18+ STDIO bridge (`sumlator-mcp` v2.1.0)
 
 ---
@@ -69,7 +71,7 @@ Requires **Node.js 18+** (zero npm runtime dependencies):
 | Tool | Description | Example Arguments |
 |---|---|---|
 | `domain_profile` | Multi-source global ranking (CrUX, Tranco, Majestic, Umbrella, Open PageRank), infrastructure, DNS/Email, SSL, and security grade for a domain | `{"domain": "cloudflare.com"}` |
-| `explore_domains` | Raw web stack search across 7.2M+ crawled sites and 9,200+ technologies (`html:`, `header:`, `body:`, `title:`, `tech:`, `server:`, `schema:`, `path:`, `tracker:`, `changed:`, `sec:`, `country:`, `tld:`, `rank:<=50000`) | `{"q": "html:\"js.stripe.com/v3\" tech:next-js", "limit": 10}` |
+| `explore_domains` | Raw web stack search across 7.2M+ crawled sites and 50,000+ technologies (`html:`, `header:`, `body:`, `title:`, `tech:`, `server:`, `schema:`, `path:`, `tracker:`, `changed:`, `sec:`, `country:`, `tld:`, `rank:<=50000`) | `{"q": "html:\"js.stripe.com/v3\" tech:next-js", "limit": 10}` |
 | `search_domains` | Fast prefix lookup across 19.5M+ ranked global domains in the Sumlator catalog | `{"query": "cloudflare", "limit": 10}` |
 | `bulk_rank_lookup` | Look up global ranks, CrUX buckets, Open PageRank, and countries for up to 50 domains in one call | `{"domains": ["vercel.com", "netlify.com", "cloudflare.com"]}` |
 | `list_cohorts` | List curated website intelligence cohorts (`/lists/*`) or fetch the top 20 ranked domains matching a cohort slug | `{"slug": "cookie-consent-cmp-websites"}` |
