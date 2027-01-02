@@ -1,6 +1,5 @@
 # Sumlator Official MCP Server (`sumlator-mcp`)
 
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tqpqpqp-sumlator-mcp-bcd4791d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tqpqpqp-sumlator-mcp-bcd4791d) [![sumlator/sumlator-mcp MCP server](https://glama.ai/mcp/servers/sumlator/sumlator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/sumlator/sumlator-mcp)
 
 > Live docs & setup portal: https://sumlator.github.io/sumlator-mcp/
 
