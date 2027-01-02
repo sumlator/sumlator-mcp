@@ -10,7 +10,7 @@
 import readline from 'node:readline';
 import process from 'node:process';
 
-export const VERSION = '2.1.1';
+export const VERSION = '2.1.0';
 export const TOOL_COUNT = 28;
 export const API_KEY_URL = 'https://sumlator.com/developers#api-keys';
 
